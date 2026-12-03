@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile View Simulator | Al-Taiba International</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #031c15;
+      --card-bg: #052e23;
+      --gold: #d4af37;
+      --gold-light: #fef08a;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --phone-w: 393px;
+      --phone-h: 840px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 20%, #064031 0%, var(--bg) 80%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Top Control Bar */
+    .top-toolbar {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(4, 46, 35, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 14px;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #fff;
+      padding: 2px;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ctrl-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .select-styled {
+      background: #021a13;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .select-styled:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-action {
+      background: linear-gradient(135deg, #c5a059 0%, #e6ca85 50%, #c5a059 100%);
+      color: #021a13;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    /* Device Preview Stage */
+    .simulator-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding-bottom: 30px;
+    }
+
+    /* Realistic Phone Shell */
+    .phone-mockup {
+      width: var(--phone-w);
+      height: var(--phone-h);
+      background: #0b1114;
+      border-radius: 54px;
+      padding: 12px;
+      box-shadow: 
+        0 0 0 3px #2b393b,
+        0 0 0 7px #12191c,
+        0 25px 60px rgba(0, 0, 0, 0.7),
+        0 10px 25px rgba(0, 0, 0, 0.5);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s ease, height 0.3s ease;
+    }
+
+    /* Dynamic Island / Speaker Notch */
+    .phone-speaker-island {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 26px;
+      background: #000;
+      border-radius: 16px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 10px;
+      pointer-events: none;
+    }
+
+    .phone-lens {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #0a1728;
+      border: 2px solid #040912;
+    }
+
+    /* Status Bar */
+    .phone-status-bar {
+      height: 36px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      position: absolute;
+      top: 14px;
+      left: 0;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    /* Screen Frame */
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 42px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .phone-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Home Indicator bar at bottom */
+    .phone-home-indicator {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 4px;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    /* Real Phone Network Access Box */
+    .wifi-info-card {
+      margin-top: 24px;
+      background: rgba(6, 78, 59, 0.4);
+      border: 1px dashed rgba(212, 175, 55, 0.4);
+      border-radius: 12px;
+      padding: 14px 22px;
+      text-align: center;
+      max-width: 600px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    .wifi-info-card strong {
+      color: var(--gold-light);
+    }
+
+    .code-badge {
+      background: rgba(0,0,0,0.4);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+      color: #4ade80;
+      font-size: 0.95rem;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      display: inline-block;
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Controls Toolbar -->
+  <header class="top-toolbar">
+    <div class="brand-group">
+      <img src="assets/images/logo.jpg" alt="Logo" class="brand-logo">
+      <div>
+        <div class="brand-title">AL-TAIBA INTERNATIONAL</div>
+        <div class="brand-sub">📱 Mobile View Simulator</div>
+      </div>
+    </div>
+
+    <div class="controls-group">
+      <span class="ctrl-label">Page:</span>
+      <select id="pageSelect" class="select-styled" onchange="changePage(this.value)">
+        <option value="index.html" selected>Home Page</option>
+        <option value="packages.html">Umrah & Hajj Packages</option>
+        <option value="ziyarat.html">40 Madina Ziyarat</option>
+        <option value="custom-planner.html">Custom Umrah Planner</option>
+        <option value="departures.html">Upcoming Departures</option>
+        <option value="services.html">Services</option>
+        <option value="gallery.html">Photo Gallery</option>
+        <option value="contact.html">Branch Offices / Contact</option>
+        <option value="admin.html">Agency CMS Portal</option>
+      </select>
+
+      <span class="ctrl-label" style="margin-left: 6px;">Device:</span>
+      <select id="deviceSelect" class="select-styled" onchange="changeDevice(this.value)">
+        <option value="iphone15" selected>iPhone 15 Pro (393 × 840)</option>
+        <option value="iphoneSE">iPhone SE (375 × 667)</option>
+        <option value="galaxy">Samsung Galaxy S24 (360 × 780)</option>
+        <option value="pixel">Google Pixel 8 (412 × 860)</option>
+      </select>
+
+      <button class="btn-outline" onclick="reloadPhone()" title="Reload phone frame">↻ Refresh</button>
+      <a href="index.html" target="_blank" class="btn-action">↗ Open Tab</a>
+    </div>
+  </header>
+
+  <!-- Simulator Stage -->
+  <main class="simulator-stage">
+    <div class="phone-mockup" id="phoneMockup">
+      <!-- Top dynamic island & speaker -->
+      <div class="phone-speaker-island">
+        <div class="phone-lens"></div>
+      </div>
+
+      <!-- Live Clock & Status -->
+      <div class="phone-status-bar">
+        <span id="phoneClock">09:41</span>
+        <span>5G 📶 100%</span>
+      </div>
+
+      <!-- Phone Screen with live website -->
+      <div class="phone-screen">
+        <iframe src="index.html" class="phone-iframe" id="phoneIframe"></iframe>
+      </div>
+
+      <!-- Bottom Home Indicator -->
+      <div class="phone-home-indicator"></div>
+    </div>
+
+    <!-- Instructions to test on real smartphone -->
+    <div class="wifi-info-card">
+      <p>💡 <strong>Open on your physical phone:</strong> Ensure your phone is connected to the same Wi-Fi, then visit:</p>
+      <span class="code-badge">http://192.168.20.3:3000</span>
+      <p style="margin-top: 6px; font-size: 0.78rem; color: #cbd5e1;">You can also press <kbd style="background:#111; padding:2px 6px; border-radius:4px; border:1px solid #555;">Ctrl + Shift + M</kbd> in your browser to toggle Firefox's built-in responsive device mode.</p>
+    </div>
+  </main>
+
+  <script>
+    // Live Clock updater
+    function updateClock() {
+      const now = new Date();
+      let h = now.getHours();
+      let m = now.getMinutes();
+      m = m < 10 ? '0' + m : m;
+      h = h < 10 ? '0' + h : h;
+      document.getElementById('phoneClock').textContent = `${h}:${m}`;
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+
+    // Page switcher
+    function changePage(page) {
+      document.getElementById('phoneIframe').src = page;
+    }
+
+    // Device switcher
+    function changeDevice(device) {
+      const mockup = document.getElementById('phoneMockup');
+      if (device === 'iphone15') {
+        mockup.style.setProperty('--phone-w', '393px');
+        mockup.style.setProperty('--phone-h', '840px');
+      } else if (device === 'iphoneSE') {
+        mockup.style.setProperty('--phone-w', '375px');
+        mockup.style.setProperty('--phone-h', '667px');
+      } else if (device === 'galaxy') {
+        mockup.style.setProperty('--phone-w', '360px');
+        mockup.style.setProperty('--phone-h', '780px');
+      } else if (device === 'pixel') {
+        mockup.style.setProperty('--phone-w', '412px');
+        mockup.style.setProperty('--phone-h', '860px');
+      }
+    }
+
+    function reloadPhone() {
+      const iframe = document.getElementById('phoneIframe');
+      iframe.src = iframe.src;
+    }
+  </script>
+</body>
+</html>
+

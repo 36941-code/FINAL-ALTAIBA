@@ -1,0 +1,12 @@
+# Dependencies & generated build output
+node_modules/
+dist/
+
+# Large raw archive (>100 MB GitHub limit; already extracted in scroll-animation/frames/)
+islamic_architecture_frames_30fps_PNG.zip
+
+# Unrelated scratch / local files
+expen.html
+.DS_Store
+Thumbs.db
+*.log

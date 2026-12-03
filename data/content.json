@@ -1,0 +1,1163 @@
+{
+  "siteInfo": {
+    "brandName": "AL-TAIBA INTERNATIONAL TOURS & TRAVELS",
+    "shortName": "AL-TAIBA INTERNATIONAL",
+    "arabicName": "?????? ??????? ????????",
+    "tagline": "Your Sacred Journey, Our Priority",
+    "subTagline": "Professional Islamic Pilgrimage & Spiritual Travel Services",
+    "logo": "assets/images/logo.jpg",
+    "poster": "assets/images/40-madina-ziyarat-poster.jpg",
+    "heroImage": "assets/images/makkah-hero.jpg",
+    "madinahImage": "assets/images/madinah-prophet-mosque.jpg",
+    "hajjImage": "assets/images/hajj-arafat.jpg",
+    "ziyaratImage": "assets/images/quba-mosque.jpg",
+    "hotelImage": "assets/images/hotel-luxury.jpg",
+    "rawdahImage": "assets/images/rawdah-sharif.jpg",
+    "whatsapp": "+91 8310609566",
+    "whatsappRaw": "918310609566",
+    "saudiContact": "+966 596958470",
+    "saudiContactPerson": "Al-Haj Abdurrauf",
+    "saudiLocation": "Madina Munawwarah, Kingdom of Saudi Arabia",
+    "indiaLocation": "India Booking Office",
+    "email": "info@altaibainternational.com",
+    "defaultWhatsAppMessage": "Assalamu Alaikum, I would like to know more about Al-Taiba Hajj, Umrah and Ziyarat packages.",
+    "tourLeader": "AL-HAJ ABDURRAUF (TOUR OPERATOR)",
+    "phoneNumbers": [
+      "+91 8310609566",
+      "7892899928",
+      "9986114834"
+    ],
+    "slogan": "Ek Baar Jayenge To Baar Baar Jaoge, AL-TAIBA Ke Saath!",
+    "branchList": [
+      "Haveri, Karnataka",
+      "Bengaluru, Karnataka",
+      "Chennai, Tamil Nadu",
+      "Goa",
+      "Dhulia, Maharashtra",
+      "Gujarat",
+      "Madhya Pradesh (M.P)",
+      "Uttar Pradesh (U.P)"
+    ]
+  },
+  "branches": [
+    {
+      "id": "haveri",
+      "city": "Haveri",
+      "state": "Karnataka",
+      "tag": "Registered Head Office",
+      "isMain": true,
+      "address": "Al-Taiba International Tours & Travels, Main Commercial Hub, Haveri, Karnataka - 581110",
+      "phone": "+91 8310609566",
+      "secondaryPhone": "+91 7892899928",
+      "whatsapp": "+91 8310609566"
+    },
+    {
+      "id": "bengaluru",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "tag": "Central Operations & International Departure Hub",
+      "isMain": true,
+      "address": "Al-Taiba International Operations Centre, Shivaji Nagar / Central Bangalore, Karnataka",
+      "phone": "+91 8310609566",
+      "secondaryPhone": "+91 9986114834",
+      "whatsapp": "+91 8310609566"
+    },
+    {
+      "id": "chennai",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "tag": "South India Regional Branch",
+      "isMain": false,
+      "address": "Al-Taiba Pilgrimage Services Desk, Chennai, Tamil Nadu",
+      "phone": "+91 8310609566",
+      "secondaryPhone": "+91 7892899928",
+      "whatsapp": "+91 8310609566"
+    },
+    {
+      "id": "goa",
+      "city": "Goa",
+      "state": "Goa",
+      "tag": "Western Coastal Branch",
+      "isMain": false,
+      "address": "Al-Taiba Tours & Travels Regional Branch, Panaji / Margao, Goa",
+      "phone": "+91 8310609566",
+      "secondaryPhone": "+91 9986114834",
+      "whatsapp": "+91 8310609566"
+    },
+    {
+      "id": "dhulia",
+      "city": "Dhulia (Dhule)",
+      "state": "Maharashtra",
+      "tag": "Maharashtra Regional Branch",
+      "isMain": false,
+      "address": "Al-Taiba International Umrah & Hajj Services, Dhulia, Maharashtra",
+      "phone": "+91 8310609566",
+      "secondaryPhone": "+91 7892899928",
+      "whatsapp": "+91 8310609566"
+    },
+    {
+      "id": "gujarat",
+      "city": "Gujarat",
+      "state": "Gujarat",
+      "tag": "Western India Regional Branch",
+      "isMain": false,
+      "address": "Al-Taiba International Pilgrimage Desk, Ahmedabad / Surat, Gujarat",
+      "phone": "+91 8310609566",
+      "secondaryPhone": "+91 9986114834",
+      "whatsapp": "+91 8310609566"
+    },
+    {
+      "id": "mp",
+      "city": "M.P. (Madhya Pradesh)",
+      "state": "Madhya Pradesh",
+      "tag": "Central India Regional Branch",
+      "isMain": false,
+      "address": "Al-Taiba Tours Representative Desk, Bhopal & Indore, Madhya Pradesh",
+      "phone": "+91 8310609566",
+      "secondaryPhone": "+91 7892899928",
+      "whatsapp": "+91 8310609566"
+    },
+    {
+      "id": "up",
+      "city": "U.P. (Uttar Pradesh)",
+      "state": "Uttar Pradesh",
+      "tag": "North India Regional Branch",
+      "isMain": false,
+      "address": "Al-Taiba International Pilgrimage Centre, Lucknow & Varanasi Region, Uttar Pradesh",
+      "phone": "+91 8310609566",
+      "secondaryPhone": "+91 8310609566",
+      "whatsapp": "+91 8310609566"
+    }
+  ],
+  "services": [
+    {
+      "id": "hajj",
+      "title": "HAJJ PILGRIMAGE",
+      "shortDesc": "Complete guidance and dedicated support for fulfilling the fifth pillar of Islam with peace of mind.",
+      "image": "assets/images/hajj-arafat.jpg",
+      "features": [
+        "Pre-Hajj orientation & scholar guidance",
+        "Mina & Arafat logistics coordination",
+        "Accommodations near the holy precincts",
+        "Dedicated group leaders & medical assistance"
+      ]
+    },
+    {
+      "id": "umrah",
+      "title": "UMRAH PACKAGES",
+      "shortDesc": "Year-round tailored individual, family, and group Umrah journeys with premium hospitality.",
+      "image": "assets/images/madinah-prophet-mosque.jpg",
+      "features": [
+        "Flexible departure schedules",
+        "Star-rated hotels in Makkah & Madinah",
+        "Direct airport transfers & Haramain train",
+        "Complete visa processing assistance"
+      ]
+    },
+    {
+      "id": "ziyarat",
+      "title": "SACRED ZIYARAT",
+      "shortDesc": "Immersive historical tours exploring the profound milestones of Islamic history in Makkah and Madinah.",
+      "image": "assets/images/quba-mosque.jpg",
+      "features": [
+        "Exclusive 40 Madina Special Ziyarats",
+        "Makkah & Taif historical expeditions",
+        "Knowledgeable bilingual guides & scholars",
+        "Air-conditioned luxury coach transport"
+      ]
+    },
+    {
+      "id": "visa",
+      "title": "VISA ASSISTANCE",
+      "shortDesc": "Smooth, professional documentation and verified visa processing for Saudi Arabia pilgrimage.",
+      "image": "assets/images/makkah-hero.jpg",
+      "features": [
+        "Official Saudi Umrah e-Visa processing",
+        "Tourist & multiple-entry visa guidance",
+        "Document verification & fast turnaround",
+        "Insurance and health compliance support"
+      ]
+    },
+    {
+      "id": "hotel",
+      "title": "HOTEL ACCOMMODATION",
+      "shortDesc": "Handpicked comfort situated conveniently close to Al-Masjid al-Haram and Al-Masjid an-Nabawi.",
+      "image": "assets/images/hotel-luxury.jpg",
+      "features": [
+        "Prime Haram view and walking distance options",
+        "Custom room sharing (Double, Triple, Quad)",
+        "Daily authentic breakfast & full-board meals",
+        "24/7 on-ground assistance & luggage handling"
+      ]
+    },
+    {
+      "id": "transportation",
+      "title": "TRANSPORTATION & LOGISTICS",
+      "shortDesc": "Comfortable, air-conditioned private vehicles and luxury buses ensuring effortless transit.",
+      "image": "assets/images/rawdah-sharif.jpg",
+      "features": [
+        "Jeddah / Madinah airport pickup & drop",
+        "Intercity Makkah-Madinah luxury transfers",
+        "Haramain High-Speed Train bookings",
+        "Private VIP chauffeur service upon request"
+      ]
+    }
+  ],
+  "madina40Ziyarats": [
+    {
+      "num": 1,
+      "placeNum": 1,
+      "name": "Masjide Jum'ah",
+      "arabic": "???? ??????",
+      "category": "Historic Mosque",
+      "description": "The sacred mosque where the Prophet Muhammad ? offered the very first Friday congregation prayer (Salat al-Jumu'ah) after his blessed migration (Hijrah) to Madinah Munawwarah."
+    },
+    {
+      "num": 2,
+      "placeNum": 1,
+      "name": "Imame Masjide Jum'ah Ka Ghar",
+      "arabic": "??? ???? ???? ??????",
+      "category": "Historical Residence",
+      "description": "The historic residence associated with the imam of Masjid al-Jumu'ah in early Islamic Madinah."
+    },
+    {
+      "num": 3,
+      "placeNum": 2,
+      "name": "Beere Ghars (Well of Ghars)",
+      "arabic": "??? ???",
+      "category": "Blessed Well",
+      "description": "One of the most beloved wells to the Prophet ?, who drank from its sweet water, performed ablution, and expressed his fondness for its purity."
+    },
+    {
+      "num": 4,
+      "placeNum": 2,
+      "name": "Mawzi' Namaz Rasoolullah ?",
+      "arabic": "???? ???? ????? ?",
+      "category": "Sacred Prayer Site",
+      "description": "The blessed location where the Prophet ? offered voluntary prayers and supplications during his visits to the area."
+    },
+    {
+      "num": 5,
+      "placeNum": 3,
+      "name": "Salman Farsi Ka Baagh",
+      "arabic": "????? ????? ??????? ??? ???? ???",
+      "category": "Historical Garden",
+      "description": "The historic date palm garden where the Prophet ? planted 300 date palms with his own blessed hands to secure the freedom of Hazrat Salman Al-Farsi (RA)."
+    },
+    {
+      "num": 6,
+      "placeNum": 3,
+      "name": "Salman Farsi Ka Ghar Aur Kuwa",
+      "arabic": "??? ???? ????? ???????",
+      "category": "Blessed Well & Residence",
+      "description": "The historic residence and water well of the esteemed companion Hazrat Salman Al-Farsi (RA)."
+    },
+    {
+      "num": 7,
+      "placeNum": 4,
+      "name": "Masjide Quba",
+      "arabic": "???? ????",
+      "category": "Historic Mosque",
+      "description": "The first mosque ever built in Islam. The Prophet ? visited it every Saturday, and praying two rak'ahs here is rewarded with the spiritual reward of performing a complete Umrah."
+    },
+    {
+      "num": 8,
+      "placeNum": 4,
+      "name": "Kulthum Ibne Adham Ka Ghar",
+      "arabic": "??? ????? ?? ?????",
+      "category": "Historical Residence",
+      "description": "The blessed residence of Hazrat Kulthum ibn al-Hadam (RA), where the Prophet ? lodged during his initial days in Quba upon arriving in Madinah."
+    },
+    {
+      "num": 9,
+      "placeNum": 4,
+      "name": "Beere Raees (Well of Raees)",
+      "arabic": "??? ??? / ???",
+      "category": "Blessed Well",
+      "description": "Historic fresh water well located in the vicinity of Quba frequented by the early companions."
+    },
+    {
+      "num": 10,
+      "placeNum": 4,
+      "name": "Saad Al Khaitamah Ka Ghar",
+      "arabic": "??? ??? ?? ?????",
+      "category": "Historical Residence",
+      "description": "The residence of the notable Sahabi Hazrat Saad ibn Khaythamah (RA) in Quba, where the Prophet ? held spiritual gatherings with early Muslims."
+    },
+    {
+      "num": 11,
+      "placeNum": 5,
+      "name": "Masjid al Fajr (Masjid Bani Unayf)",
+      "arabic": "???? ????? / ??? ????",
+      "category": "Historic Mosque",
+      "description": "Historic mosque where the Prophet ? prayed when visiting Talha bin al-Bara (RA), also known for early dawn prayers."
+    },
+    {
+      "num": 12,
+      "placeNum": 6,
+      "name": "Beere Hakeem",
+      "arabic": "??? ????",
+      "category": "Blessed Well",
+      "description": "Ancient historic well of Madinah with deep historical heritage dating back to the Prophetic era."
+    },
+    {
+      "num": 13,
+      "placeNum": 6,
+      "name": "Wo Jagah Jaha Laati Roshan Hua",
+      "arabic": "???? ????? ????? ???????",
+      "category": "Miraculous Site",
+      "description": "The memorable location where the walking staff of the companion Abbad ibn Bishr and Usayd ibn Hudayr (RA) miraculously illuminated the dark night path as they left the Prophet's ? gathering."
+    },
+    {
+      "num": 14,
+      "placeNum": 6,
+      "name": "Ajwa Khajoor Ka Baagh",
+      "arabic": "????? ???? ??????",
+      "category": "Historical Garden",
+      "description": "The authentic Madinah date orchards renowned for cultivating the blessed Ajwa dates praised in authentic Prophetic narrations."
+    },
+    {
+      "num": 15,
+      "placeNum": 7,
+      "name": "Hazrat Fathima Binte Hussain (RA) Ka Ghar",
+      "arabic": "??? ????? ??? ?????? ??? ???? ?????",
+      "category": "Ahl al-Bayt Residence",
+      "description": "Historic dwelling belonging to Hazrat Fatima bint al-Hussain (RA), the revered great-granddaughter of the Prophet Muhammad ?."
+    },
+    {
+      "num": 16,
+      "placeNum": 7,
+      "name": "Unka Zam Zam Kuwa",
+      "arabic": "??? ???? ???????",
+      "category": "Blessed Well",
+      "description": "Historic fresh water source associated with the lineage of the Prophet's household in Madinah."
+    },
+    {
+      "num": 17,
+      "placeNum": 8,
+      "name": "Hazrat Usmane Ghani Ka Kuwa (Bi'r Uthman / Bi'r Ruma)",
+      "arabic": "??? ????? ?? ???? ??? ???? ???",
+      "category": "Blessed Well",
+      "description": "The famous Well of Ruma purchased by Hazrat Uthman ibn Affan (RA) for the Muslim community upon the glad tidings of Paradise from the Prophet ?."
+    },
+    {
+      "num": 18,
+      "placeNum": 8,
+      "name": "Hazrat Usman Ghani Ka Baagh",
+      "arabic": "????? ????? ?? ????",
+      "category": "Historical Garden",
+      "description": "The historic endowment (Waqf) garden of Hazrat Uthman (RA) which has continued to yield dates and charity for over 1400 years."
+    },
+    {
+      "num": 19,
+      "placeNum": 9,
+      "name": "Turkey Railway Station (Hejaz Railway)",
+      "arabic": "???? ??? ???? ?????? ?????????",
+      "category": "Islamic Heritage",
+      "description": "The historic terminus station of the Hejaz Railway in Madinah, constructed during the Ottoman era to ease pilgrim travel from Istanbul to the holy cities."
+    },
+    {
+      "num": 20,
+      "placeNum": 9,
+      "name": "Khaake Shifa Ki Jagah",
+      "arabic": "???? ???? ??????",
+      "category": "Historical Healing Site",
+      "description": "The soil of Madinah (Khak-e-Shifa) near Valley Buthan, noted in historical traditions for its calming and restorative nature."
+    },
+    {
+      "num": 21,
+      "placeNum": 10,
+      "name": "Hazrat Jabir (RA) Ka Ghar",
+      "arabic": "??? ???? ?? ??? ???? ???????? ??? ???? ???",
+      "category": "Historical Residence",
+      "description": "The blessed home of the beloved companion Hazrat Jabir ibn Abdullah (RA), the celebrated site where a small meal miraculously fed an entire army during the Trench expedition."
+    },
+    {
+      "num": 22,
+      "placeNum": 11,
+      "name": "Ghaare Sajda (Masjid ash-Shukr / Cave of Sajdah)",
+      "arabic": "??? ?????? / ???? ?????",
+      "category": "Sacred Cave & Mosque",
+      "description": "The holy site where the Prophet ? fell in a long, tearful prostration of gratitude (Sajdah ash-Shukr) when angel Jibreel brought good news for his Ummah."
+    },
+    {
+      "num": 23,
+      "placeNum": 11,
+      "name": "Qadame Rasool Ki Nishani",
+      "arabic": "???? ??? ????? ???????",
+      "category": "Sacred Marker",
+      "description": "Historical marker commemorating the blessed footsteps and presence of the Prophet Muhammad ? in the hills of Madinah."
+    },
+    {
+      "num": 24,
+      "placeNum": 12,
+      "name": "Jamia Khandaq (The Seven Mosques Area)",
+      "arabic": "???? ???? ?????? ???????? ??????",
+      "category": "Historic Battlefield",
+      "description": "The legendary site of the Battle of the Trench (Ghazwah al-Khandaq) where the Muslim community defended Madinah through faith and steadfastness."
+    },
+    {
+      "num": 25,
+      "placeNum": 12,
+      "name": "Masjide Fatah",
+      "arabic": "???? ?????",
+      "category": "Historic Mosque",
+      "description": "The elevated mosque atop Mount Sala where the Prophet ? supplicated for 3 consecutive days for divine victory, which was answered on Wednesday."
+    },
+    {
+      "num": 26,
+      "placeNum": 12,
+      "name": "Masjid Salman Farsi",
+      "arabic": "???? ????? ???????",
+      "category": "Historic Mosque",
+      "description": "Historic mosque commemorating the pivotal counsel of Hazrat Salman Al-Farsi (RA) to dig the defensive trench around Madinah."
+    },
+    {
+      "num": 27,
+      "placeNum": 12,
+      "name": "Masjid Aboobakr (Khandaq)",
+      "arabic": "???? ??? ??? ??????",
+      "category": "Historic Mosque",
+      "description": "Historic mosque situated at the position guarded by Hazrat Abu Bakr as-Siddiq (RA) during the siege of the Trench."
+    },
+    {
+      "num": 28,
+      "placeNum": 12,
+      "name": "Masjide Umar",
+      "arabic": "???? ??? ?? ??????",
+      "category": "Historic Mosque",
+      "description": "Historic mosque located at the military command post held by Hazrat Umar ibn al-Khattab (RA) at the Khandaq perimeter."
+    },
+    {
+      "num": 29,
+      "placeNum": 12,
+      "name": "Masjide Ali",
+      "arabic": "???? ??? ?? ??? ????",
+      "category": "Historic Mosque",
+      "description": "Historic sanctuary commemorating the valor of Hazrat Ali ibn Abi Talib (RA) during the encounter at the Trench."
+    },
+    {
+      "num": 30,
+      "placeNum": 12,
+      "name": "Masjide Fathima",
+      "arabic": "???? ????? ???????",
+      "category": "Historic Mosque",
+      "description": "Historic small mosque near the trench where Sayyidah Fatima az-Zahra (RA) provided sustenance and care to the defenders."
+    },
+    {
+      "num": 31,
+      "placeNum": 13,
+      "name": "Masjide Qiblatain",
+      "arabic": "???? ????????",
+      "category": "Historic Mosque",
+      "description": "The Mosque of the Two Qiblas, where the divine revelation descended commanding the Prophet ? to turn the prayer direction from Jerusalem to the Holy Kaaba in Makkah."
+    },
+    {
+      "num": 32,
+      "placeNum": 14,
+      "name": "Wadie Jinn (Wadi al-Baida)",
+      "arabic": "???? ???? / ???? ???????",
+      "category": "Natural Phenomenon & Valley",
+      "description": "The famed scenic desert valley of Madinah known for its remarkable natural gravitational gradient phenomenon and mountain serenity."
+    },
+    {
+      "num": 33,
+      "placeNum": 15,
+      "name": "King Fahd Holy Qur'an Printing Complex",
+      "arabic": "???? ????? ??? ?????? ?????? ??????",
+      "category": "Quranic Heritage",
+      "description": "The world's foremost institution dedicated to the pristine printing, recording, and global distribution of the Holy Qur'an in multiple languages."
+    },
+    {
+      "num": 34,
+      "placeNum": 16,
+      "name": "Masjide Dar (Masjid Bani Dinar)",
+      "arabic": "???? ??? / ??? ?????",
+      "category": "Historic Mosque",
+      "description": "Historic place of prayer where early believers gathered for community affairs and spiritual devotion."
+    },
+    {
+      "num": 35,
+      "placeNum": 17,
+      "name": "Wo Masjid Jaha Aap ? Jange Uhad Se Wapasi Par Namaz Ada Farmai",
+      "arabic": "???? ?????? / ???? ????? ?",
+      "category": "Sacred Prayer Site",
+      "description": "The historic prayer site (Masjid ar-Rayah) where the Prophet ? rested and offered prayer upon his return from the momentous Battle of Uhud."
+    },
+    {
+      "num": 36,
+      "placeNum": 18,
+      "name": "Hazrat Ameere Hamza (RA) Ki Qabr Mubarak",
+      "arabic": "???? ??? ??????? ???? ?? ??? ?????? ??? ???? ???",
+      "category": "Resting Place of Sahaba",
+      "description": "The sacred resting place of the beloved uncle of the Prophet ?, the Master of Martyrs (Sayyid al-Shuhada) Hazrat Hamza ibn Abdul-Muttalib (RA)."
+    },
+    {
+      "num": 37,
+      "placeNum": 18,
+      "name": "Masjide Shohada & Martyrs of Uhud",
+      "arabic": "???? ??????? ?????? ????? ???",
+      "category": "Memorial Sanctuary",
+      "description": "The solemn sanctuary and cemetery where the 70 noble companions who were martyred defending Islam in the Battle of Uhud rest in peace."
+    },
+    {
+      "num": 38,
+      "placeNum": 19,
+      "name": "Wo Jagah Jaha Aap ? Ko Zakhmi Halat Me Bithaya Gaya",
+      "arabic": "???? ??????? ????? ? ?? ???",
+      "category": "Historical Prophetic Site",
+      "description": "The sheltered sanctuary on Mount Uhud where the beloved Prophet ? was gently assisted and tended to by his faithful companions during the battle."
+    },
+    {
+      "num": 39,
+      "placeNum": 19,
+      "name": "Wo Jagah Jaha Aap ? Ne Haat Se Teyk Dekar Khade Huye",
+      "arabic": "?????? ??????? ?? ??? ???",
+      "category": "Sacred Historical Marker",
+      "description": "The historic boulder on the slopes of Mount Uhud where the Prophet ? placed his blessed hand for support as he ascended the mountain."
+    },
+    {
+      "num": 40,
+      "placeNum": 19,
+      "name": "Ghaar-e-Uhud & Mawzi' Namaz-e-Asr",
+      "arabic": "??? ??? ????? ???? ?????",
+      "category": "Sacred Cave & Prayer Site",
+      "description": "The historic cave alcove on Mount Uhud (Ghar-e-Uhud) where the Prophet ? took shelter, made supplication, and led the afternoon Asr prayer with the companions."
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg-1791485749562",
+      "type": "umrah",
+      "featured": false,
+      "badge": "NEW PACKAGE",
+      "title": "New Pilgrimage Package",
+      "duration": "15 Days",
+      "departureCity": "Flexible",
+      "dates": "Monthly Departures",
+      "price": "Contact for Exact Rates",
+      "priceNote": "Customizable rates",
+      "hotelMakkah": "Star Hotel near Haram",
+      "hotelMadinah": "Central Markaziya Hotel",
+      "roomSharing": "Quad / Triple / Double",
+      "food": "Full Board Buffet",
+      "transportation": "Luxury AC Coach",
+      "visa": "Saudi Visa & Insurance Included",
+      "image": "assets/images/makkah-hero.jpg",
+      "inclusions": [
+        "Visa processing & pilgrimage insurance",
+        "Accommodations in Makkah and Madinah",
+        "Daily authentic meals",
+        "Guided historical Ziyarat"
+      ],
+      "exclusions": [
+        "Personal expenses"
+      ],
+      "itinerary": []
+    },
+    {
+      "id": "umrah-classic-15",
+      "type": "umrah",
+      "featured": true,
+      "badge": "MOST POPULAR",
+      "title": "15 Days Classic Umrah Journey",
+      "duration": "15 Days / 14 Nights",
+      "departureCity": "Flexible departures from major Indian airports",
+      "dates": "Customized Monthly Departures (Available Year-Round)",
+      "price": "Contact for Exact Seasonal Rates",
+      "priceNote": "Transparent pricing based on room sharing & season",
+      "hotelMakkah": "4-Star Hotel within comfortable Haram walking distance",
+      "hotelMadinah": "4-Star Hotel near Al-Masjid an-Nabawi Courtyard",
+      "roomSharing": "Quad / Triple / Double / VIP Private Suites",
+      "food": "Full Board Authentic Indian Buffet (Breakfast, Lunch, Dinner)",
+      "transportation": "Air-Conditioned Luxury Bus / High-Speed Haramain Train",
+      "visa": "Saudi Umrah e-Visa with comprehensive pilgrimage insurance",
+      "image": "assets/images/makkah-hero.jpg",
+      "inclusions": [
+        "Complete Umrah Visa & Pilgrimage Insurance",
+        "Direct / Convenient Return Air Tickets",
+        "7 Nights in Makkah & 7 Nights in Madinah",
+        "Daily 3-time Indian Buffet Meals",
+        "Complete Ziyarat in Makkah & Madinah with guide",
+        "5 Litres of Zamzam water per pilgrim",
+        "Free Umrah Kit (Ihram / Hijab, Pilgrim Bag, Tawaf Counter)",
+        "24/7 dedicated tour manager & scholar guidance"
+      ],
+      "exclusions": [
+        "Personal laundry and room service expenses",
+        "Individual shopping & unlisted personal excursions"
+      ],
+      "itinerary": [
+        {
+          "day": "Day 01",
+          "title": "Departure & Arrival in Jeddah / Makkah",
+          "desc": "Assisted arrival at Jeddah airport, group transfer to Makkah hotel, check-in, and guided first Umrah execution with scholar."
+        },
+        {
+          "day": "Day 02-07",
+          "title": "Makkah Devotion & Makkah Ziyarat",
+          "desc": "Daily prayers in Masjid al-Haram, guided historical Ziyarat tour (Ghar Thawr, Ghar Hira, Jabal al-Rahmah, Mina, Muzdalifah)."
+        },
+        {
+          "day": "Day 08",
+          "title": "Journey to Madinah Munawwarah",
+          "desc": "Comfortable transit to the radiant city of the Prophet ?, hotel check-in, and first respectful salam at the Rawdah Sharif."
+        },
+        {
+          "day": "Day 09-14",
+          "title": "Madinah Days & 40 Special Ziyarats",
+          "desc": "Deep spiritual stay in Madinah with Al-Taiba's exclusive guided tour of the 40 Madina Special Ziyarats including Quba, Uhud, and Khandaq."
+        },
+        {
+          "day": "Day 15",
+          "title": "Wada Ziyarat & Safe Return Journey",
+          "desc": "Farewell prayers, distribution of Zamzam, airport transfer from Madinah / Jeddah, and arrival home with accepted prayers."
+        }
+      ]
+    },
+    {
+      "id": "umrah-ramadan-21",
+      "type": "umrah",
+      "featured": true,
+      "badge": "SACRED SEASON",
+      "title": "21 Days Blessed Ramadan Umrah",
+      "duration": "21 Days / 20 Nights",
+      "departureCity": "Flexible departures from major airports",
+      "dates": "First / Second Half / Full Ramadan Schedules",
+      "price": "Inquire for Ramadan Package Options",
+      "priceNote": "Early bookings recommended for closest Haram proximity",
+      "hotelMakkah": "Premium Star Hotel overlooking the Haram Clock Tower area",
+      "hotelMadinah": "Luxury Hotel within minutes of the Prophet's Green Dome",
+      "roomSharing": "Quad / Triple / Double / Family Suite",
+      "food": "Special Daily Suhoor and Iftar Buffets",
+      "transportation": "Luxury VIP AC Transportation & Intercity Express",
+      "visa": "Express Saudi Umrah Visa & Medical Coverage",
+      "image": "assets/images/madinah-prophet-mosque.jpg",
+      "inclusions": [
+        "Ramadan Umrah Visa & Pilgrimage Medical Insurance",
+        "Confirmed Round-Trip Airline Bookings",
+        "Daily lavish Suhoor and Grand Iftar meals",
+        "Spiritual lectures and guidance for Taraweeh & Tahajjud",
+        "Complete historical Ziyarat tours in both Holy Cities",
+        "5 Litres Zamzam water",
+        "Dedicated on-ground Al-Taiba assistance team"
+      ],
+      "exclusions": [
+        "Personal shopping & specialized extra transit"
+      ],
+      "itinerary": [
+        {
+          "day": "Day 01-10",
+          "title": "Serene Madinah Days in Ramadan",
+          "desc": "Spiritual retreat in Madinah with Taraweeh at Masjid an-Nabawi and full 40 Ziyarat exploration."
+        },
+        {
+          "day": "Day 11-20",
+          "title": "Blessed Makkah Days & Laylatul Qadr",
+          "desc": "Intense devotion in the Holy Kaaba courtyard, nightly Taraweeh and Qiyam ul-Layl prayers."
+        },
+        {
+          "day": "Day 21",
+          "title": "Eid / Farewell & Return Home",
+          "desc": "Assisted transfer to Jeddah airport and departure with unforgettable memories."
+        }
+      ]
+    },
+    {
+      "id": "hajj-sacred-2026",
+      "type": "hajj",
+      "featured": true,
+      "badge": "SACRED OBLIGATION",
+      "title": "Comprehensive Hajj Sacred Journey",
+      "duration": "30 to 38 Days (Customized Itinerary)",
+      "departureCity": "Confirmed departure hubs across India",
+      "dates": "Dhul Hijjah Sacred Season (Hajj 1447 / 2026)",
+      "price": "Inquire for Official Category Quotations",
+      "priceNote": "Official compliant arrangements in accordance with Saudi Nusuk regulations",
+      "hotelMakkah": "Verified accommodation with easy access & Shifting/Non-Shifting options",
+      "hotelMadinah": "Central Markaziya Hotel near Prophet's Mosque",
+      "roomSharing": "Standard & Premium Room Configurations",
+      "food": "Full-board 3-time authentic hygienic catering including Mina & Arafat",
+      "transportation": "Dedicated Hajj Authority buses & Mashair transit",
+      "visa": "Official Hajj Visa & Ministry of Hajj documentation",
+      "image": "assets/images/hajj-arafat.jpg",
+      "inclusions": [
+        "Official Hajj Visa, Pilgrimage Permit & Ministry verification",
+        "Pre-departure workshops, guidebook & Ihram guidance",
+        "Full board catering in Makkah, Madinah, Mina, and Arafat",
+        "Upgraded European / VIP air-conditioned Mina tents",
+        "Transportation throughout the 5 sacred days of Tashreeq",
+        "Comprehensive scholar accompaniment throughout rituals",
+        "Qurbani (Hady) arrangement assistance",
+        "5L Zamzam & Emergency medical coordination"
+      ],
+      "exclusions": [
+        "Unscheduled personal travel outside official Hajj perimeter"
+      ],
+      "itinerary": [
+        {
+          "day": "Days 01-07",
+          "title": "Arrival & Preparation in Madinah/Makkah",
+          "desc": "Orientation, spiritual preparation, and introductory rituals with experienced scholars."
+        },
+        {
+          "day": "8th Dhul Hijjah",
+          "title": "Yawm al-Tarwiyah in Mina",
+          "desc": "Enter state of Ihram, transit to Mina air-conditioned tents, offering 5 daily prayers."
+        },
+        {
+          "day": "9th Dhul Hijjah",
+          "title": "Day of Arafat & Muzdalifah",
+          "desc": "The pinnacle of Hajj at the plains of Arafat, followed by night under the stars in Muzdalifah."
+        },
+        {
+          "day": "10th-12th Dhul Hijjah",
+          "title": "Rami Jamarat, Qurbani, Tawaf al-Ifadah",
+          "desc": "Stoning of Jamarat, animal sacrifice, shaving/trimming of hair, and Tawaf al-Ifadah at the Holy Kaaba."
+        },
+        {
+          "day": "Final Days",
+          "title": "Tawaf al-Wada & Departure",
+          "desc": "Farewell circumambulation and safe return flight home as Hajis."
+        }
+      ]
+    },
+    {
+      "id": "madina-special-ziyarat-tour",
+      "type": "ziyarat",
+      "featured": true,
+      "badge": "SIGNATURE EXPERIENCE",
+      "title": "40 Madina Special Ziyarats Guided Expedition",
+      "duration": "Full Day & Multi-Day Immersion",
+      "departureCity": "Starting directly from your Madinah Hotel",
+      "dates": "Daily Departures Available in Madinah",
+      "price": "Contact for Group & Family Booking Rates",
+      "priceNote": "Special rates for Al-Taiba pilgrims and private family groups",
+      "hotelMakkah": "Optional extension packages available",
+      "hotelMadinah": "Pickup from all Madinah Central Markaziya hotels",
+      "roomSharing": "Private Family Van / Shared Luxury Bus",
+      "food": "Complimentary Refreshments & Fresh Madinah Ajwa Dates",
+      "transportation": "Air-Conditioned VIP Coach with Audio Commentary",
+      "visa": "Open to all valid Umrah, Tourist & Resident Visa holders",
+      "image": "assets/images/quba-mosque.jpg",
+      "inclusions": [
+        "Full coverage of all 40 authentic historical sites from the official Al-Taiba itinerary",
+        "Expert bilingual scholar guide narrating authentic Seerah history at each location",
+        "Comfortable AC transit with minimal walking for elderly pilgrims",
+        "Visits to historic wells: Beere Ghars, Beere Hakeem, Beere Ruma (Hazrat Usman RA)",
+        "Visits to historic Masjids: Quba, Jum'ah, Fajr, Qiblatain, 7 Mosques (Khandaq), Shohada",
+        "Visits to historic residences and gardens of beloved Sahaba",
+        "Printed or digital 40 Madina Ziyarat booklet",
+        "Complimentary bottle of Zamzam & Madinah date treats"
+      ],
+      "exclusions": [
+        "Personal souvenir shopping at historical sites"
+      ],
+      "itinerary": [
+        {
+          "day": "Morning Phase",
+          "title": "Quba, Historic Wells & Date Gardens",
+          "desc": "Explore Masjid Quba, Beere Ghars, Salman Farsi's garden and historic wells with deep historical reflection."
+        },
+        {
+          "day": "Midday Phase",
+          "title": "Khandaq & Masjid of Two Qiblas",
+          "desc": "Visit the Seven Mosques of Khandaq, Masjid al-Fatah, and Masjid al-Qiblatain."
+        },
+        {
+          "day": "Afternoon Phase",
+          "title": "Mount Uhud, Cave & Martyrs Sanctuary",
+          "desc": "Walk the battlefield of Uhud, visit Hazrat Hamza (RA) sanctuary, Cave of Uhud, and King Fahd Quran Printing Complex."
+        }
+      ]
+    }
+  ],
+  "whyUs": [
+    {
+      "icon": "shield-check",
+      "title": "Trusted Spiritual Guidance",
+      "desc": "Our journeys are accompanied by experienced scholars who guide you through every ritual, dua, and etiquette with patience and wisdom."
+    },
+    {
+      "icon": "building",
+      "title": "Handpicked Comfortable Hotels",
+      "desc": "We select clean, comfortable, verified accommodations with genuine proximity to the holy sanctuaries in both Makkah and Madinah."
+    },
+    {
+      "icon": "compass",
+      "title": "Authentic Ziyarat Expertise",
+      "desc": "Specialists in the sacred heritage of Madinah Munawwarah, including our signature 40 Madina Special Ziyarats tour."
+    },
+    {
+      "icon": "bus",
+      "title": "Reliable AC Transportation",
+      "desc": "Punctual, climate-controlled buses and private vehicles ensure you and your family travel between airports and cities with ease."
+    },
+    {
+      "icon": "file-check",
+      "title": "Transparent & Honest Planning",
+      "desc": "We believe in complete clarity with zero hidden surprises. Every package inclusion, hotel name, and schedule is clearly documented."
+    },
+    {
+      "icon": "users",
+      "title": "Dedicated Ground Assistance",
+      "desc": "Our coordinators in India and Madinah (led by Al-Haj Abdurrauf) are always within reach to assist you whenever needed."
+    }
+  ],
+  "journeySteps": [
+    {
+      "step": "01",
+      "title": "Choose Your Journey",
+      "desc": "Determine your preferred travel dates, whether for Umrah, Hajj, or specialized Ziyarat, and share your family's needs."
+    },
+    {
+      "step": "02",
+      "title": "Select Your Package",
+      "desc": "Choose from our transparent packages or request a custom itinerary tailored to your preferred hotel category and duration."
+    },
+    {
+      "step": "03",
+      "title": "Documentation & Visa",
+      "desc": "Submit your passport and required details. We take care of official Saudi e-Visa processing, insurance, and flight ticketing."
+    },
+    {
+      "step": "04",
+      "title": "Travel Preparation",
+      "desc": "Attend our pre-departure orientation session, receive your pilgrimage kit, and gain clarity on rituals and luggage guidelines."
+    },
+    {
+      "step": "05",
+      "title": "Your Spiritual Journey",
+      "desc": "Arrive in the Holy Land where our ground team welcomes you, escorts you to your hotel, and guides your sacred rites."
+    },
+    {
+      "step": "06",
+      "title": "Dedicated Support",
+      "desc": "Enjoy continuous care throughout your stay, full Ziyarat tours, and smooth airport return transfer back home."
+    }
+  ],
+  "gallery": [
+    {
+      "id": 1,
+      "title": "The Holy Kaaba at Twilight",
+      "category": "Makkah",
+      "image": "assets/images/makkah-hero.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Prophet's Mosque & Green Dome",
+      "category": "Madinah",
+      "image": "assets/images/madinah-prophet-mosque.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Masjid Quba & Date Palm Oasis",
+      "category": "Ziyarat",
+      "image": "assets/images/quba-mosque.jpg"
+    },
+    {
+      "id": 4,
+      "title": "Pilgrims at Mount Arafat",
+      "category": "Hajj",
+      "image": "assets/images/hajj-arafat.jpg"
+    },
+    {
+      "id": 5,
+      "title": "Serene Rawdah Sharif Interior",
+      "category": "Madinah",
+      "image": "assets/images/rawdah-sharif.jpg"
+    },
+    {
+      "id": 6,
+      "title": "Haram View Hotel Suites",
+      "category": "Accommodation",
+      "image": "assets/images/hotel-luxury.jpg"
+    },
+    {
+      "id": 7,
+      "title": "Official 40 Madina Ziyarat Poster",
+      "category": "Ziyarat",
+      "image": "assets/images/40-madina-ziyarat-poster.jpg"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Haji Mohammed Farooq & Family",
+      "city": "Pilgrimage Umrah Group",
+      "comment": "Alhamdulillah, traveling with Al-Taiba International was a truly peaceful and spiritual experience. The guidance provided during Umrah and the detailed Madinah Ziyarat made our journey unforgettable.",
+      "rating": 5
+    },
+    {
+      "id": 2,
+      "name": "Syed Rashid Ahmed",
+      "city": "Madinah Ziyarat Guest",
+      "comment": "The 40 Madina Special Ziyarats tour led by Al-Haj Abdurrauf was extraordinary. We visited places with rich Prophetic history that most ordinary travel agencies never even mention. Highly recommended!",
+      "rating": 5
+    },
+    {
+      "id": 3,
+      "name": "Haji Abdul Qadeer",
+      "city": "Family Umrah Traveler",
+      "comment": "From visa stamping to airport transfers and hotel check-in, everything was handled with honesty and sincere care. Their team is always available on WhatsApp and in person.",
+      "rating": 5
+    }
+  ],
+  "inquiries": [],
+  "packageTiers": [
+    {
+      "tier": "Super Saver",
+      "badge": "VALUE CHOICE",
+      "color": "#0284c7",
+      "makkahHotel": "Dare Hasan Or Similar (1800m - Free Shuttle Service)",
+      "madinaHotel": "Fursan Al Ghad Or Similar (Free Shuttle Service)",
+      "distanceMakkah": "1800m Shuttle",
+      "distanceMadina": "Shuttle Service",
+      "prices": {
+        "sharing": "?76,786",
+        "quad": "?78,786",
+        "triple": "?81,786",
+        "double": "?86,786"
+      },
+      "features": [
+        "Economy Star Stays",
+        "AC 24/7 Shuttle to Haram",
+        "Authentic Indian Food",
+        "Visa + Insurance Included"
+      ]
+    },
+    {
+      "tier": "Bronze",
+      "badge": "POPULAR",
+      "color": "#d97706",
+      "makkahHotel": "Jawrah Al Mahabba Or Similar (1600m - Free Shuttle)",
+      "madinaHotel": "Amjad Taiba Or Similar (800m - Walking Distance)",
+      "distanceMakkah": "1600m Shuttle",
+      "distanceMadina": "800m Walk",
+      "prices": {
+        "sharing": "?81,786",
+        "quad": "?83,786",
+        "triple": "?88,786",
+        "double": "?94,786"
+      },
+      "features": [
+        "Madina Walking Distance",
+        "24/7 Makkah Shuttle",
+        "Complete 40 Ziyarat Tour",
+        "Free Umrah Kit"
+      ]
+    },
+    {
+      "tier": "Silver",
+      "badge": "RECOMMENDED",
+      "color": "#64748b",
+      "makkahHotel": "Diyar Al Rushd Or Similar (700m - Walking Distance)",
+      "madinaHotel": "Lugin Golden Or Similar (700m - Walking Distance)",
+      "distanceMakkah": "700m Walk",
+      "distanceMadina": "700m Walk",
+      "prices": {
+        "sharing": "?84,786",
+        "quad": "?87,786",
+        "triple": "?92,786",
+        "double": "?99,786"
+      },
+      "features": [
+        "Walking Distance in Both Holy Cities (700m)",
+        "3-Time Hot Indian Buffet",
+        "Scholar Guided Ziyarat",
+        "Direct Flights"
+      ]
+    },
+    {
+      "tier": "Gold",
+      "badge": "PREMIUM",
+      "color": "#eab308",
+      "makkahHotel": "Taak Al Raqi Or Similar (300m - Walking Distance)",
+      "madinaHotel": "Gulnar Al Taiba Or Similar (0m - Markazia Haram Courtyard)",
+      "distanceMakkah": "300m Walk",
+      "distanceMadina": "0m Courtyard",
+      "prices": {
+        "sharing": "?91,786",
+        "quad": "?96,786",
+        "triple": "?1,04,786",
+        "double": "?1,19,786"
+      },
+      "features": [
+        "300m to Masjid al-Haram",
+        "0m to Prophet Mosque Courtyard",
+        "Luxury Star Comfort",
+        "VIP AC Transit"
+      ]
+    },
+    {
+      "tier": "Gold +",
+      "badge": "SUPERIOR VIP",
+      "color": "#f59e0b",
+      "makkahHotel": "Premium Haram Proximity Hotel (~200m)",
+      "madinaHotel": "Central Markazia Hotel (0m - 50m)",
+      "distanceMakkah": "200m Walk",
+      "distanceMadina": "0m Markazia",
+      "prices": {
+        "sharing": "?1,23,786",
+        "quad": "?1,28,786",
+        "triple": "?1,36,786",
+        "double": "?1,59,786"
+      },
+      "features": [
+        "Prime Haram Location",
+        "Full Luxury Amenities",
+        "Special Scholar Sessions",
+        "VIP Airport Fast Track"
+      ]
+    },
+    {
+      "tier": "Diamond",
+      "badge": "ULTRA LUXURY",
+      "color": "#064e3b",
+      "makkahHotel": "Olayan Ajyad Or Similar (0 Metres / Front of Haram)",
+      "madinaHotel": "Gulnar Al Taiba Or Similar (0 Metres / Front of Haram)",
+      "distanceMakkah": "0m Front of Haram",
+      "distanceMadina": "0m Front of Haram",
+      "prices": {
+        "sharing": "?1,49,786",
+        "quad": "?1,59,786",
+        "triple": "?1,75,786",
+        "double": "?2,09,786"
+      },
+      "features": [
+        "0 Metres to Both Holy Harams",
+        "5-Star Hospitality Experience",
+        "Exclusive Private Ziyarat",
+        "Haram View Rooms Available"
+      ]
+    }
+  ],
+  "upcomingDepartures": [
+    {
+      "id": 1,
+      "date": "OCT 9",
+      "price": "?81,786",
+      "duration": "15D",
+      "transit": "Shuttle + Walking",
+      "special": "",
+      "status": "Filling Fast"
+    },
+    {
+      "id": 2,
+      "date": "OCT 28",
+      "price": "?79,786",
+      "duration": "15D",
+      "transit": "Shuttle + Walking",
+      "special": "",
+      "status": "Available"
+    },
+    {
+      "id": 3,
+      "date": "NOV 16",
+      "price": "?89,786",
+      "duration": "15D",
+      "transit": "Walking",
+      "special": "Vacation Package",
+      "status": "Filling Fast"
+    },
+    {
+      "id": 4,
+      "date": "DEC 1",
+      "price": "?78,786",
+      "duration": "15D",
+      "transit": "Shuttle + Walking",
+      "special": "",
+      "status": "Available"
+    },
+    {
+      "id": 5,
+      "date": "DEC 21",
+      "price": "?79,786",
+      "duration": "15D",
+      "transit": "Shuttle + Walking",
+      "special": "Winter Vacation",
+      "status": "Filling Fast"
+    },
+    {
+      "id": 6,
+      "date": "DEC 21 EX MUMBAI",
+      "price": "?81,786",
+      "duration": "15D",
+      "transit": "Shuttle + Walking",
+      "special": "Winter Vacation",
+      "status": "Available"
+    },
+    {
+      "id": 7,
+      "date": "DEC 21 EX MANGALORE",
+      "price": "?97,786",
+      "duration": "15D",
+      "transit": "Near Walking + Markazia",
+      "special": "Premium Flight",
+      "status": "Limited Seats"
+    },
+    {
+      "id": 8,
+      "date": "JAN 2 EX MUMBAI",
+      "price": "?77,786",
+      "duration": "15D",
+      "transit": "Shuttle + Walking",
+      "special": "Shab-e-Meraj Special",
+      "status": "Available"
+    },
+    {
+      "id": 9,
+      "date": "JAN 2 EX MUMBAI",
+      "price": "?89,786",
+      "duration": "23D",
+      "transit": "Shuttle + Walking",
+      "special": "Shab-e-Barat + Meraj (23 Days)",
+      "status": "Special Package"
+    },
+    {
+      "id": 10,
+      "date": "JAN 2 EX BENGALURU",
+      "price": "?81,999",
+      "duration": "15D",
+      "transit": "Shuttle + Walking",
+      "special": "Shab-e-Meraj Special",
+      "status": "Available"
+    },
+    {
+      "id": 11,
+      "date": "JAN 20",
+      "price": "?77,786",
+      "duration": "15D",
+      "transit": "Shuttle + Walking",
+      "special": "Shab-e-Barat Special",
+      "status": "Available"
+    },
+    {
+      "id": 12,
+      "date": "FEB 6",
+      "price": "?1,25,786",
+      "duration": "32D",
+      "transit": "Shuttle + Walking",
+      "special": "Full Ramadan Sacred (32 Days)",
+      "status": "Ramadan Special"
+    },
+    {
+      "id": 13,
+      "date": "FEB 6",
+      "price": "?1,64,786",
+      "duration": "32D",
+      "transit": "Walking + Walking",
+      "special": "Full Ramadan 0m Walking (32 Days)",
+      "status": "VIP Ramadan"
+    },
+    {
+      "id": 14,
+      "date": "MAR 15",
+      "price": "?76,999",
+      "duration": "15D",
+      "transit": "Shuttle + Walking",
+      "special": "Ramadan + Shawwal Eid in Haram",
+      "status": "Eid Package"
+    }
+  ]
+}

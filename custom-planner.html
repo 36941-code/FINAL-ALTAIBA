@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Umrah Package Calculator | Al-Taiba International Tours & Travels</title>
+  <meta name="description" content="Calculate and customize your tailor-made Umrah package. Choose nights in Makkah and Madinah, hotel luxury level, sharing type, and get instant quotes.">
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="top-info-bar">
+    <div class="container top-info-inner">
+      <div class="top-info-left">
+        <a href="tel:+918310609566" class="top-info-item" style="color: #ffffff;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.053 15.053 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1.01A11.36 11.36 0 0 1 8.57 3.99c0-.55-.45-1-1-1H4.02c-.55 0-1 .45-1 1C3.02 13.28 10.73 21 20.01 21c.55 0 1-.45 1-1v-3.62c0-.55-.45-1-1-1z"/></svg>
+          <span>24x7: <strong>+91 8310609566</strong></span>
+        </a>
+        <span class="top-info-divider hide-on-mobile">|</span>
+        <a href="https://wa.me/918310609566" target="_blank" class="top-info-item dynamic-whatsapp-link" style="color: #4ade80;">
+          <svg width="14" height="14" viewBox="0 0 32 32" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.47.674 4.88 1.954 6.994L2.8 29.2l6.398-1.782A13.264 13.264 0 0 0 16 29.333c7.364 0 13.333-5.969 13.333-13.333C29.333 8.636 23.364 2.667 16 2.667zm6.758 18.995c-.286.804-1.657 1.536-2.32 1.635-.619.09-1.258.138-3.542-.808-2.92-1.21-4.802-4.159-4.947-4.354-.145-.195-1.186-1.577-1.186-3.01 0-1.43.75-2.137 1.016-2.427.266-.289.582-.361.776-.361.194 0 .388.002.553.011.176.008.413-.067.645.49.242.583.826 2.012.899 2.158.073.146.123.317.024.513-.098.196-.147.318-.292.49-.146.17-.308.383-.44.514-.147.147-.3.308-.129.601.17.294.762 1.256 1.635 2.034 1.123 1.002 2.07 1.314 2.363 1.46.293.147.466.123.639-.074.173-.196.736-.857.933-1.15.196-.294.391-.244.659-.147.268.098 1.698.801 1.99 1.013.292.212.488.318.561.439.073.123.073.712-.213 1.516z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <span class="top-info-divider hide-on-mobile">|</span>
+        <span class="top-info-item hide-on-mobile">
+          Madinah: <strong>+966 5966958470</strong>
+        </span>
+      </div>
+      <div class="top-info-right">
+        <button class="top-callback-btn" onclick="openCallbackModal()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h3c.55 0 1.05-.15 1.48-.42.33-.21.61-.49.82-.82.44-.7.7-1.52.7-2.76v-6a9 9 0 0 0-9-9zm-5 13v4H6c-.55 0-1-.45-1-1v-3h2zm12 3c0 .55-.45 1-1 1h-1v-4h2v3z"/></svg>
+          Request Call
+        </button>
+        <span class="top-info-divider">|</span>
+        <a href="admin.html" class="top-info-admin-link">Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-wrapper" aria-label="Al-Taiba International Home">
+        <img src="assets/images/logo.jpg" alt="Al-Taiba Logo" class="brand-logo-img">
+        <div class="brand-title-group">
+          <span class="brand-name">AL-TAIBA</span>
+          <span class="brand-tagline">TOURS & TRAVELS</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">HOME</a></li>
+          <li class="nav-item-dropdown">
+            <a href="packages.html" class="nav-link">UMRAH <span class="nav-arrow">&#9662;</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="packages.html">6 Umrah Categories</a></li>
+              <li><a href="packages.html">15-Day Classic Umrah</a></li>
+              <li><a href="custom-planner.html">Custom Family Umrah</a></li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <a href="packages.html" class="nav-link">HAJJ <span class="nav-arrow">&#9662;</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="packages.html">Hajj 2026 Sacred</a></li>
+              <li><a href="services.html">Hajj Ritual Guidance</a></li>
+            </ul>
+          </li>
+          <li><a href="packages.html" class="nav-link">PACKAGES</a></li>
+          <li><a href="departures.html" class="nav-link">DEPARTURES</a></li>
+          <li><a href="ziyarat.html" class="nav-link font-bold-highlight">40 MADINA TOURS</a></li>
+          <li><a href="custom-planner.html" class="nav-link active">CUSTOM UMRAH</a></li>
+          <li><a href="services.html" class="nav-link">SERVICES</a></li>
+          <li><a href="gallery.html" class="nav-link">GALLERY</a></li>
+          <li><a href="contact.html" class="nav-link">CONTACT US</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-header-track" onclick="openTrackEnquiryModal()">TRACK ENQUIRY</button>
+        <a href="https://wa.me/918310609566" target="_blank" class="btn-header-agent dynamic-whatsapp-link">BOOK NOW</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero Banner -->
+  <section class="page-hero-banner bg-islamic-pattern">
+    <div class="container text-center">
+      <span class="section-tag" style="color: var(--c-gold-300);">Custom Tailored Planning</span>
+      <h1 class="page-hero-title font-serif">Tailor-Made Umrah Package Calculator</h1>
+      <p class="page-hero-sub">
+        Personalize your sacred journey down to the exact nights, hotel luxury level, room sharing type, and flight departure hub. Instant WhatsApp quotation.
+      </p>
+    </div>
+  </section>
+
+  <!-- Custom Calculator Section -->
+  <section class="section-py" style="background: var(--c-cream);">
+    <div class="container">
+      
+      <div style="background: #fff; border-radius: 16px; border: 1px solid rgba(212,175,55,0.3); box-shadow: 0 15px 40px rgba(0,0,0,0.06); max-width: 900px; margin: 0 auto; overflow: hidden;">
+        
+        <div style="background: linear-gradient(135deg, var(--c-emerald-950), #083823); padding: 28px 36px; color: #fff;">
+          <span style="font-size: 0.75rem; font-weight: 800; color: var(--c-gold-300); text-transform: uppercase; letter-spacing: 1.5px;">Live Price Calculator</span>
+          <h2 style="font-family: var(--font-serif); font-size: 1.8rem; margin: 4px 0 8px 0; color: #fff;">Calculate Your Custom Package</h2>
+          <p style="color: var(--c-neutral-300); font-size: 0.95rem; margin: 0;">Adjust the options below to see real-time price estimation per pilgrim and total family cost.</p>
+        </div>
+
+        <form id="customCalcForm" onsubmit="handleCustomPlannerSubmit(event)" style="padding: 36px;">
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-bottom: 24px;">
+            
+            <div>
+              <label style="display: block; font-size: 0.88rem; font-weight: 700; color: var(--c-emerald-950); margin-bottom: 6px;">Departure City / Airport</label>
+              <select id="calcCity" onchange="calculatePrice()" style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; background: #fff;">
+                <option value="Mumbai (BOM)">Mumbai (BOM)</option>
+                <option value="Bengaluru (BLR)" selected>Bengaluru (BLR)</option>
+                <option value="Mangalore (IXE)">Mangalore (IXE)</option>
+                <option value="Delhi (DEL)">Delhi (DEL)</option>
+                <option value="Hyderabad (HYD)">Hyderabad (HYD)</option>
+                <option value="Calicut (CCJ)">Calicut (CCJ)</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.88rem; font-weight: 700; color: var(--c-emerald-950); margin-bottom: 6px;">Hotel Category & Distance</label>
+              <select id="calcHotelTier" onchange="calculatePrice()" style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; background: #fff;">
+                <option value="76786">Super Saver (Shuttle 1800m)</option>
+                <option value="81786">Bronze (1600m Shuttle / 800m Walk)</option>
+                <option value="85786">Silver (700m Walking Distance)</option>
+                <option value="89786" selected>Gold (300m Makkah / 0m Madinah)</option>
+                <option value="94786">Gold Plus (150m Makkah / 0m Madinah)</option>
+                <option value="102786">5-Star Diamond (0 Metres Front)</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.88rem; font-weight: 700; color: var(--c-emerald-950); margin-bottom: 6px;">Stay in Makkah (Nights)</label>
+              <select id="calcMakkahNights" onchange="calculatePrice()" style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; background: #fff;">
+                <option value="5">5 Nights</option>
+                <option value="7" selected>7 Nights (Recommended)</option>
+                <option value="10">10 Nights</option>
+                <option value="14">14 Nights</option>
+                <option value="20">20 Nights (Ramadan)</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.88rem; font-weight: 700; color: var(--c-emerald-950); margin-bottom: 6px;">Stay in Madinah (Nights)</label>
+              <select id="calcMadinaNights" onchange="calculatePrice()" style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; background: #fff;">
+                <option value="4">4 Nights</option>
+                <option value="7" selected>7 Nights (Full 40 Ziyarat)</option>
+                <option value="10">10 Nights</option>
+                <option value="14">14 Nights</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.88rem; font-weight: 700; color: var(--c-emerald-950); margin-bottom: 6px;">Room Sharing Type</label>
+              <select id="calcSharing" onchange="calculatePrice()" style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; background: #fff;">
+                <option value="0">Sharing (Standard)</option>
+                <option value="2000">Quad Sharing (+₹2,000/person)</option>
+                <option value="5000">Triple Sharing (+₹5,000/person)</option>
+                <option value="11000">Double / Twin Couple (+₹11,000/person)</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.88rem; font-weight: 700; color: var(--c-emerald-950); margin-bottom: 6px;">Number of Pilgrims</label>
+              <input type="number" id="calcPilgrims" min="1" max="50" value="2" onchange="calculatePrice()" onkeyup="calculatePrice()" style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem;">
+            </div>
+
+          </div>
+
+          <!-- Price Output Box -->
+          <div style="background: rgba(212,175,55,0.1); border: 2px solid var(--c-gold-500); border-radius: 12px; padding: 24px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+            <div>
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--c-gold-700); text-transform: uppercase;">Estimated Price Per Pilgrim</span>
+              <div id="perPilgrimPrice" style="font-size: 2.2rem; font-weight: 800; color: var(--c-emerald-950); font-family: var(--font-serif);">₹89,786</div>
+              <span style="font-size: 0.85rem; color: var(--c-neutral-600);">Includes Flights, Star Hotels, Food, Visa & 40 Madina Ziyarats</span>
+            </div>
+            <div style="text-align: right;">
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--c-emerald-800); text-transform: uppercase;">Total Group / Family Cost</span>
+              <div id="totalGroupPrice" style="font-size: 2.2rem; font-weight: 800; color: #b45309; font-family: var(--font-serif);">₹1,79,572</div>
+              <span style="font-size: 0.85rem; color: var(--c-neutral-600);">For <span id="displayPilgrimCount">2</span> Pilgrims</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width: 100%; padding: 16px; font-size: 1.1rem; font-weight: 700;">
+            GET INSTANT CUSTOM QUOTE ON WHATSAPP &rarr;
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-logo-wrapper">
+            <img src="assets/images/logo.jpg" alt="Al-Taiba Logo" class="footer-logo-img">
+            <span class="footer-brand-name">AL-TAIBA INTERNATIONAL</span>
+          </div>
+          <p class="footer-desc">
+            Serving pilgrims with unmatched spiritual devotion, 40 Madina Special Ziyarats, transparent fixed pricing, and 24x7 on-ground assistance in Makkah and Madinah.
+          </p>
+          <div style="margin-top: 14px; font-size: 0.8rem; color: rgba(255,255,255,0.75); line-height: 1.5;">
+            <strong style="color: #fef08a;">Branches:</strong> Haveri (Karnataka) • Bengaluru • Chennai • Goa • Dhulia (Maharashtra) • Gujarat • M.P. • U.P.
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="packages.html">6 Package Categories</a></li>
+            <li><a href="departures.html">14 Departure Dates</a></li>
+            <li><a href="ziyarat.html">40 Madina Ziyarats</a></li>
+            <li><a href="custom-planner.html">Custom Umrah Planner</a></li>
+            <li><a href="services.html">VIP Services</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="contact.html">Branch Offices</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">24x7 Helplines</h4>
+          <p class="footer-contact-item"><strong>India 1:</strong> +91 8310609566</p>
+          <p class="footer-contact-item"><strong>India 2:</strong> +91 7892899928</p>
+          <p class="footer-contact-item"><strong>Madinah:</strong> +966 5966958470</p>
+          <p class="footer-contact-item"><strong>Email:</strong> altaibatours@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Al-Taiba International Tours & Travels. All Rights Reserved. Branches in Haveri, Bengaluru, Chennai, Goa, Dhulia (MH), Gujarat, M.P., and U.P.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Buttons -->
+  <div class="floating-contact-hub">
+    <a href="https://wa.me/918310609566?text=Assalamu%20Alaikum%20Al-Taiba%20Travels" target="_blank" class="fab-btn fab-whatsapp dynamic-whatsapp-link" aria-label="WhatsApp Support">
+      <span class="fab-tooltip">Chat with Umrah Expert</span>
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.47.674 4.88 1.954 6.994L2.8 29.2l6.398-1.782A13.264 13.264 0 0 0 16 29.333c7.364 0 13.333-5.969 13.333-13.333C29.333 8.636 23.364 2.667 16 2.667zm6.758 18.995c-.286.804-1.657 1.536-2.32 1.635-.619.09-1.258.138-3.542-.808-2.92-1.21-4.802-4.159-4.947-4.354-.145-.195-1.186-1.577-1.186-3.01 0-1.43.75-2.137 1.016-2.427.266-.289.582-.361.776-.361.194 0 .388.002.553.011.176.008.413-.067.645.49.242.583.826 2.012.899 2.158.073.146.123.317.024.513-.098.196-.147.318-.292.49-.146.17-.308.383-.44.514-.147.147-.3.308-.129.601.17.294.762 1.256 1.635 2.034 1.123 1.002 2.07 1.314 2.363 1.46.293.147.466.123.639-.074.173-.196.736-.857.933-1.15.196-.294.391-.244.659-.147.268.098 1.698.801 1.99 1.013.292.212.488.318.561.439.073.123.073.712-.213 1.516z"/>
+      </svg>
+    </a>
+    <a href="tel:+918310609566" class="fab-btn fab-phone" aria-label="Call Office">
+      <span class="fab-tooltip">Direct Call</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.053 15.053 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1.01A11.36 11.36 0 0 1 8.57 3.99c0-.55-.45-1-1-1H4.02c-.55 0-1 .45-1 1C3.02 13.28 10.73 21 20.01 21c.55 0 1-.45 1-1v-3.62c0-.55-.45-1-1-1z"/>
+      </svg>
+    </a>
+    <button onclick="openCallbackModal()" class="fab-btn fab-support" aria-label="Request Callback">
+      <span class="fab-tooltip">Instant Callback</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h3c.55 0 1.05-.15 1.48-.42.33-.21.61-.49.82-.82.44-.7.7-1.52.7-2.76v-6a9 9 0 0 0-9-9zm-5 13v4H6c-.55 0-1-.45-1-1v-3h2zm12 3c0 .55-.45 1-1 1h-1v-4h2v3z"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    function calculatePrice() {
+      const baseTierPrice = parseInt(document.getElementById('calcHotelTier').value) || 89786;
+      const sharingAdd = parseInt(document.getElementById('calcSharing').value) || 0;
+      const pilgrims = parseInt(document.getElementById('calcPilgrims').value) || 1;
+      
+      const perPilgrim = baseTierPrice + sharingAdd;
+      const totalGroup = perPilgrim * pilgrims;
+
+      document.getElementById('perPilgrimPrice').textContent = '₹' + perPilgrim.toLocaleString('en-IN');
+      document.getElementById('totalGroupPrice').textContent = '₹' + totalGroup.toLocaleString('en-IN');
+      document.getElementById('displayPilgrimCount').textContent = pilgrims;
+    }
+
+    function handleCustomPlannerSubmit(e) {
+      e.preventDefault();
+      const city = document.getElementById('calcCity').value;
+      const hotelTierSelect = document.getElementById('calcHotelTier');
+      const hotelTierText = hotelTierSelect.options[hotelTierSelect.selectedIndex].text;
+      const makkahNights = document.getElementById('calcMakkahNights').value;
+      const madinaNights = document.getElementById('calcMadinaNights').value;
+      const sharingSelect = document.getElementById('calcSharing');
+      const sharingText = sharingSelect.options[sharingSelect.selectedIndex].text;
+      const pilgrims = document.getElementById('calcPilgrims').value;
+      const perPrice = document.getElementById('perPilgrimPrice').textContent;
+      const totalPrice = document.getElementById('totalGroupPrice').textContent;
+
+      const msg = `Assalamu Alaikum Al-Taiba Travels,%0A%0AI would like to book a Custom Umrah Package with the following details:%0A- Departure Airport: ${encodeURIComponent(city)}%0A- Hotel Tier: ${encodeURIComponent(hotelTierText)}%0A- Makkah Stay: ${makkahNights} Nights%0A- Madinah Stay: ${madinaNights} Nights%0A- Room Sharing: ${encodeURIComponent(sharingText)}%0A- Total Pilgrims: ${pilgrims}%0A- Estimated Rate: ${perPrice}/person (Total: ${totalPrice})%0A%0APlease share flight options and confirm reservation.`;
+
+      window.open(`https://wa.me/918310609566?text=${msg}`, '_blank');
+    }
+
+    calculatePrice();
+  </script>
+</body>
+</html>

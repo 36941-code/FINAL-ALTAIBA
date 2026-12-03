@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Islamic Architecture — Scroll Animation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 600vh;
+            background-color: #050807;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(197, 160, 89, 0.4) transparent;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(197, 160, 89, 0.35);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(197, 160, 89, 0.7);
+        }
+
+        .canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #050807;
+            z-index: 1;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+        }
+
+        /* Minimal non-intrusive loading bar at bottom */
+        .loader-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #064e3b, #c5a059, #f7d58b);
+            z-index: 100;
+            transition: width 0.15s ease-out, opacity 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        .loader-bar.hidden {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-bar" id="loaderBar"></div>
+    <div class="canvas-container">
+        <canvas id="animationCanvas"></canvas>
+    </div>
+
+    <script>
+        (function() {
+            const FRAME_COUNT = 240;
+            const canvas = document.getElementById('animationCanvas');
+            const ctx = canvas.getContext('2d', { alpha: false });
+            const loaderBar = document.getElementById('loaderBar');
+
+            const images = new Array(FRAME_COUNT);
+            let loadedCount = 0;
+            let targetFrame = 1;
+            let currentFrame = 1;
+            let isRunning = false;
+            let lastRenderedIndex = -1;
+
+            const getFramePath = index => {
+                const padded = index.toString().padStart(5, '0');
+                return `./frames/frame_${padded}.png`;
+            };
+
+            // Resize canvas with HiDPI support
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const displayWidth = window.innerWidth;
+                const displayHeight = window.innerHeight;
+
+                canvas.width = Math.round(displayWidth * dpr);
+                canvas.height = Math.round(displayHeight * dpr);
+
+                renderCurrentFrame(true);
+            }
+
+            // High-quality cover scaling
+            function drawFrame(img) {
+                if (!img || !img.complete || img.naturalWidth === 0) return;
+
+                const cWidth = canvas.width;
+                const cHeight = canvas.height;
+                const iWidth = img.naturalWidth || 1280;
+                const iHeight = img.naturalHeight || 720;
+
+                const hRatio = cWidth / iWidth;
+                const vRatio = cHeight / iHeight;
+                const ratio = Math.max(hRatio, vRatio);
+
+                const renderWidth = iWidth * ratio;
+                const renderHeight = iHeight * ratio;
+                const offsetX = (cWidth - renderWidth) / 2;
+                const offsetY = (cHeight - renderHeight) / 2;
+
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+
+                ctx.drawImage(
+                    img,
+                    0, 0, iWidth, iHeight,
+                    Math.round(offsetX), Math.round(offsetY), Math.round(renderWidth), Math.round(renderHeight)
+                );
+            }
+
+            function renderCurrentFrame(force = false) {
+                const frameIdx = Math.max(1, Math.min(FRAME_COUNT, Math.round(currentFrame)));
+                if (!force && frameIdx === lastRenderedIndex) return;
+
+                const img = images[frameIdx - 1];
+                if (img && img.complete && img.naturalWidth > 0) {
+                    drawFrame(img);
+                    lastRenderedIndex = frameIdx;
+                } else {
+                    // Fallback to nearest loaded frame if current frame is loading
+                    let found = null;
+                    for (let delta = 1; delta <= FRAME_COUNT; delta++) {
+                        const prev = images[frameIdx - 1 - delta];
+                        if (prev && prev.complete && prev.naturalWidth > 0) {
+                            found = prev;
+                            break;
+                        }
+                        const next = images[frameIdx - 1 + delta];
+                        if (next && next.complete && next.naturalWidth > 0) {
+                            found = next;
+                            break;
+                        }
+                    }
+                    if (found) {
+                        drawFrame(found);
+                    }
+                }
+            }
+
+            // Smooth interpolation animation loop
+            function animate() {
+                const diff = targetFrame - currentFrame;
+                
+                if (Math.abs(diff) > 0.001) {
+                    // Smooth lerping factor
+                    currentFrame += diff * 0.14;
+                    renderCurrentFrame();
+                    requestAnimationFrame(animate);
+                } else {
+                    currentFrame = targetFrame;
+                    renderCurrentFrame();
+                    isRunning = false;
+                }
+            }
+
+            function startAnimation() {
+                if (!isRunning) {
+                    isRunning = true;
+                    requestAnimationFrame(animate);
+                }
+            }
+
+            // Scroll calculation
+            function onScroll() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = maxScroll > 0 ? Math.max(0, Math.min(1, scrollTop / maxScroll)) : 0;
+
+                targetFrame = 1 + progress * (FRAME_COUNT - 1);
+                startAnimation();
+            }
+
+            // Preload all frames
+            function preloadFrames() {
+                // Preload frame 1 first for instant visual
+                const firstImg = new Image();
+                firstImg.src = getFramePath(1);
+                images[0] = firstImg;
+
+                firstImg.onload = () => {
+                    loadedCount++;
+                    renderCurrentFrame(true);
+                    loadRest();
+                };
+                firstImg.onerror = () => {
+                    loadRest();
+                };
+
+                function loadRest() {
+                    for (let i = 2; i <= FRAME_COUNT; i++) {
+                        const img = new Image();
+                        img.src = getFramePath(i);
+                        images[i - 1] = img;
+
+                        img.onload = () => {
+                            loadedCount++;
+                            const pct = Math.round((loadedCount / FRAME_COUNT) * 100);
+                            if (loaderBar) {
+                                loaderBar.style.width = pct + '%';
+                                if (loadedCount >= FRAME_COUNT) {
+                                    setTimeout(() => {
+                                        loaderBar.classList.add('hidden');
+                                    }, 400);
+                                }
+                            }
+                            if (!lastRenderedIndex || lastRenderedIndex === 1) {
+                                renderCurrentFrame();
+                            }
+                        };
+                        img.onerror = () => {
+                            loadedCount++;
+                        };
+                    }
+                }
+            }
+
+            // Event listeners
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', resizeCanvas, { passive: true });
+
+            // Initialize
+            resizeCanvas();
+            preloadFrames();
+            onScroll();
+        })();
+    </script>
+</body>
+</html>

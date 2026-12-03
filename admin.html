@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Management Portal | Al-Taiba International Tours & Travels</title>
+  
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Admin Login Overlay -->
+  <div class="admin-login-overlay" id="adminLoginOverlay">
+    <div class="admin-login-box">
+      <img src="assets/images/logo.jpg" alt="Al-Taiba Logo" style="width: 70px; height: 70px; object-fit: contain; margin: 0 auto 16px; background: #fff; padding: 4px; border-radius: 6px;">
+      <h2 class="font-serif" style="color: var(--c-emerald-950); font-size: 1.4rem; margin-bottom: 6px;">AGENCY CMS PORTAL</h2>
+      <p style="font-size: 0.85rem; color: var(--c-charcoal-600); margin-bottom: 24px;">Al-Taiba International Tours & Travels</p>
+
+      <form id="adminLoginForm">
+        <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+          <label class="form-label" for="adminPassword">Admin Password</label>
+          <input type="password" id="adminPassword" class="form-control" placeholder="Enter password (default: altaiba786)" required autofocus>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          AUTHENTICATE & ENTER
+        </button>
+      </form>
+      <div style="margin-top: 18px;">
+        <a href="/" style="font-size: 0.8rem; color: var(--c-emerald-800); text-decoration: underline;">&larr; Back to Main Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Top Header -->
+  <header class="admin-header">
+    <div class="admin-brand">
+      <img src="assets/images/logo.jpg" alt="Al-Taiba Logo" style="width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 4px; padding: 2px;">
+      <div>
+        <h3 style="font-size: 1.1rem; letter-spacing: 0.08em; color: #fff; margin:0;" class="font-serif">AL-TAIBA INTERNATIONAL</h3>
+        <span style="font-size: 0.72rem; color: var(--c-gold-400); text-transform: uppercase;">Content & Operations Management Portal</span>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 14px; align-items: center;">
+      <button class="btn btn-outline-emerald" style="color: #fff; border-color: var(--c-gold-500); padding: 8px 16px; font-size: 0.78rem;" onclick="downloadBackupJSON()">
+        Export JSON Backup
+      </button>
+      <label class="btn btn-outline-emerald" style="color: #fff; border-color: var(--c-gold-500); padding: 8px 16px; font-size: 0.78rem; cursor: pointer; margin: 0;">
+        Import Backup
+        <input type="file" accept=".json" style="display: none;" onchange="importBackupJSON(event)">
+      </label>
+      <a href="/" target="_blank" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.78rem;">
+        View Live Website &nearr;
+      </a>
+    </div>
+  </header>
+
+  <!-- Admin Nav Tabs -->
+  <nav class="admin-nav-bar">
+    <div class="admin-tab-btn active" data-target="tabPackages">Packages Manager</div>
+    <div class="admin-tab-btn" data-target="tabZiyarat">40 Madina Ziyarats</div>
+    <div class="admin-tab-btn" data-target="tabGallery">Gallery Manager</div>
+    <div class="admin-tab-btn" data-target="tabTestimonials">Pilgrim Testimonials</div>
+    <div class="admin-tab-btn" data-target="tabContacts">Contact & Settings</div>
+    <div class="admin-tab-btn" data-target="tabInquiries">Inquiries Inbox</div>
+  </nav>
+
+  <!-- Admin Main Content -->
+  <main class="admin-main">
+    <!-- Stat Overview -->
+    <div class="admin-stat-grid">
+      <div class="admin-stat-box">
+        <div class="stat-label">Active Packages</div>
+        <div class="stat-value" id="statPackagesCount">0</div>
+      </div>
+      <div class="admin-stat-box">
+        <div class="stat-label">40 Madina Landmarks</div>
+        <div class="stat-value" id="statZiyaratCount">40</div>
+      </div>
+      <div class="admin-stat-box">
+        <div class="stat-label">Gallery Photos</div>
+        <div class="stat-value" id="statGalleryCount">0</div>
+      </div>
+      <div class="admin-stat-box">
+        <div class="stat-label">Web Inquiries</div>
+        <div class="stat-value" id="statInquiriesCount">0</div>
+      </div>
+    </div>
+
+    <!-- Tab 1: Packages & Pilgrimage Architecture -->
+    <section class="admin-tab-section" id="tabPackages">
+      <div class="subtab-nav">
+        <button class="subtab-btn active" onclick="switchPackageSubtab('mainPackages', this)">Featured & Custom Packages</button>
+        <button class="subtab-btn" onclick="switchPackageSubtab('tierPackages', this)">6 Umrah Pricing Tiers</button>
+        <button class="subtab-btn" onclick="switchPackageSubtab('departureBatches', this)">Upcoming Departures Batches</button>
+      </div>
+
+      <!-- Subtab 1: Main Packages -->
+      <div id="subtabMainPackages" class="package-subtab-pane">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3 class="font-serif" style="color: var(--c-emerald-950); font-size: 1.3rem;">Pilgrimage Packages (Umrah, Hajj, Ramadan & Ziyarat)</h3>
+              <p style="font-size: 0.85rem; color: #666;">Complete package architecture with day-by-day itineraries, inclusions, hotel proximities, and pricing.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openPackageModal()">+ Add New Package</button>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Package Title & Category</th>
+                  <th>Duration & Dates</th>
+                  <th>Starting Price</th>
+                  <th>Hotels (Makkah / Madinah)</th>
+                  <th>Badge / Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="packagesTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtab 2: 6 Umrah Categories Tiers -->
+      <div id="subtabTierPackages" class="package-subtab-pane" style="display: none;">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3 class="font-serif" style="color: var(--c-emerald-950); font-size: 1.3rem;">6 Umrah Category Pricing Tiers</h3>
+              <p style="font-size: 0.85rem; color: #666;">Super Saver, Bronze, Silver, Gold, Gold+, Diamond hotel tiers and room-sharing pricing matrix.</p>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Tier Name & Badge</th>
+                  <th>Makkah Hotel & Dist</th>
+                  <th>Madinah Hotel & Dist</th>
+                  <th>Sharing / Quad Rates</th>
+                  <th>Triple / Double Rates</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tiersTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtab 3: Upcoming Departures -->
+      <div id="subtabDepartureBatches" class="package-subtab-pane" style="display: none;">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3 class="font-serif" style="color: var(--c-emerald-950); font-size: 1.3rem;">Fixed Departure Batches Schedule</h3>
+              <p style="font-size: 0.85rem; color: #666;">Manage departure dates, seat availability statuses, transit details, and seasonal tags.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openDepartureModal()">+ Add Departure Batch</button>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Departure Date & Batch</th>
+                  <th>Duration</th>
+                  <th>Starting Price</th>
+                  <th>Transit / Hotel</th>
+                  <th>Special Feature</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="departuresTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: 40 Madina Ziyarats -->
+    <section class="admin-tab-section" id="tabZiyarat" style="display: none;">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div>
+            <h3 class="font-serif" style="color: var(--c-emerald-950); font-size: 1.3rem;">40 Madina Special Ziyarats Database</h3>
+            <p style="font-size: 0.85rem; color: #666;">Official landmarks transcribed from the authentic poster.</p>
+          </div>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Item #</th>
+                <th>Place Group</th>
+                <th>Landmark Name & Arabic</th>
+                <th>Category</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ziyaratTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Gallery -->
+    <section class="admin-tab-section" id="tabGallery" style="display: none;">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div>
+            <h3 class="font-serif" style="color: var(--c-emerald-950); font-size: 1.3rem;">Pilgrimage Gallery</h3>
+            <p style="font-size: 0.85rem; color: #666;">Manage visual moments from Makkah, Madinah, and sacred expeditions.</p>
+          </div>
+          <button class="btn btn-primary" onclick="addGalleryImage()">+ Add Image</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;" id="adminGalleryGrid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Testimonials -->
+    <section class="admin-tab-section" id="tabTestimonials" style="display: none;">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div>
+            <h3 class="font-serif" style="color: var(--c-emerald-950); font-size: 1.3rem;">Pilgrim Reflections & Testimonials</h3>
+            <p style="font-size: 0.85rem; color: #666;">Editable genuine feedback from pilgrims.</p>
+          </div>
+          <button class="btn btn-primary" onclick="addTestimonial()">+ Add Testimonial</button>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Pilgrim / Family</th>
+                <th>Group / City</th>
+                <th>Review Comment</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="testimonialsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Contact & Settings -->
+    <section class="admin-tab-section" id="tabContacts" style="display: none;">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div>
+            <h3 class="font-serif" style="color: var(--c-emerald-950); font-size: 1.3rem;">Official Contact & Operations Settings</h3>
+            <p style="font-size: 0.85rem; color: #666;">Update verified WhatsApp, phone numbers, and auto-generated messages.</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px;">
+          <div class="form-group">
+            <label class="form-label">Brand Name</label>
+            <input type="text" id="confBrandName" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">WhatsApp Display Number</label>
+            <input type="text" id="confWhatsApp" class="form-control" placeholder="+91 8310609566">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">WhatsApp Raw Number (No +, No spaces)</label>
+            <input type="text" id="confWhatsAppRaw" class="form-control" placeholder="918310609566">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Saudi Contact Number</label>
+            <input type="text" id="confSaudiContact" class="form-control" placeholder="+966 596958470">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Saudi Coordinator Person / Title</label>
+            <input type="text" id="confSaudiPerson" class="form-control" placeholder="Al-Haj Abdurrauf">
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label class="form-label">Default WhatsApp Pre-filled Inquiry Message</label>
+            <textarea id="confDefaultMsg" class="form-control" rows="3"></textarea>
+          </div>
+
+          <div style="grid-column: 1 / -1; margin-top: 10px;">
+            <button class="btn btn-primary" id="saveContactSettingsBtn">
+              Save Contact Settings
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Branch Offices Management -->
+      <div class="admin-card" style="margin-top: 24px;">
+        <div class="admin-card-header">
+          <div>
+            <h3 class="font-serif" style="color: var(--c-emerald-950); font-size: 1.3rem;">Active All-India Branches (8 Locations)</h3>
+            <p style="font-size: 0.85rem; color: #666;">Verified regional offices and pilgrimage coordination desks across India.</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
+          <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 14px;">
+            <span style="font-size: 0.72rem; font-weight: 800; color: #065f46; text-transform: uppercase;">Head Office</span>
+            <h4 style="margin: 2px 0 4px; color: #042e23;">Haveri, Karnataka</h4>
+            <p style="font-size: 0.8rem; color: #64748b; margin: 0;">Main Registered Commercial Hub</p>
+          </div>
+          <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 14px;">
+            <span style="font-size: 0.72rem; font-weight: 800; color: #065f46; text-transform: uppercase;">Operations & Departure Hub</span>
+            <h4 style="margin: 2px 0 4px; color: #042e23;">Bengaluru, Karnataka</h4>
+            <p style="font-size: 0.8rem; color: #64748b; margin: 0;">Direct Flight & Central Operations Desk</p>
+          </div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px;">
+            <span style="font-size: 0.72rem; font-weight: 800; color: #3b82f6; text-transform: uppercase;">South India Regional</span>
+            <h4 style="margin: 2px 0 4px; color: #042e23;">Chennai, Tamil Nadu</h4>
+            <p style="font-size: 0.8rem; color: #64748b; margin: 0;">South Pilgrimage Services Desk</p>
+          </div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px;">
+            <span style="font-size: 0.72rem; font-weight: 800; color: #3b82f6; text-transform: uppercase;">Coastal Regional</span>
+            <h4 style="margin: 2px 0 4px; color: #042e23;">Goa</h4>
+            <p style="font-size: 0.8rem; color: #64748b; margin: 0;">Panaji & Margao Regional Network</p>
+          </div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px;">
+            <span style="font-size: 0.72rem; font-weight: 800; color: #3b82f6; text-transform: uppercase;">Maharashtra Regional</span>
+            <h4 style="margin: 2px 0 4px; color: #042e23;">Dhulia (Dhule), Maharashtra</h4>
+            <p style="font-size: 0.8rem; color: #64748b; margin: 0;">Maharashtra Umrah Desk</p>
+          </div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px;">
+            <span style="font-size: 0.72rem; font-weight: 800; color: #3b82f6; text-transform: uppercase;">Western Regional</span>
+            <h4 style="margin: 2px 0 4px; color: #042e23;">Gujarat</h4>
+            <p style="font-size: 0.8rem; color: #64748b; margin: 0;">Ahmedabad & Surat Desk</p>
+          </div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px;">
+            <span style="font-size: 0.72rem; font-weight: 800; color: #3b82f6; text-transform: uppercase;">Central India</span>
+            <h4 style="margin: 2px 0 4px; color: #042e23;">M.P. (Madhya Pradesh)</h4>
+            <p style="font-size: 0.8rem; color: #64748b; margin: 0;">Bhopal & Indore Representative</p>
+          </div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px;">
+            <span style="font-size: 0.72rem; font-weight: 800; color: #3b82f6; text-transform: uppercase;">North India</span>
+            <h4 style="margin: 2px 0 4px; color: #042e23;">U.P. (Uttar Pradesh)</h4>
+            <p style="font-size: 0.8rem; color: #64748b; margin: 0;">Lucknow & Varanasi Regional Centre</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 6: Inquiries Inbox -->
+    <section class="admin-tab-section" id="tabInquiries" style="display: none;">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div>
+            <h3 class="font-serif" style="color: var(--c-emerald-950); font-size: 1.3rem;">Web Pilgrimage Inquiries</h3>
+            <p style="font-size: 0.85rem; color: #666;">Inquiries submitted through the website form.</p>
+          </div>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Pilgrim Name</th>
+                <th>Phone / WhatsApp</th>
+                <th>Journey Type</th>
+                <th>Month</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inquiriesTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 1: Comprehensive Package Editor Modal -->
+  <!-- ======================================================== -->
+  <div class="admin-modal-overlay" id="packageModal" style="display: none;">
+    <div class="admin-modal-container">
+      <div class="admin-modal-header">
+        <h3 id="pkgModalTitle">Edit Package Details</h3>
+        <button onclick="closePackageModal()" style="background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; line-height: 1;">&times;</button>
+      </div>
+
+      <div class="admin-modal-body">
+        <input type="hidden" id="pkgEditIndex" value="-1">
+        
+        <!-- Basic Info -->
+        <h4 style="margin: 0 0 12px 0; color: var(--c-emerald-900); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em;">1. Basic Overview & Categorization</h4>
+        <div class="admin-form-grid">
+          <div class="admin-form-grid-full">
+            <label class="admin-label">Package Title *</label>
+            <input type="text" id="pkgTitle" class="admin-input" placeholder="e.g. 15 Days Classic Deluxe Umrah" required>
+          </div>
+
+          <div>
+            <label class="admin-label">Package Category / Type</label>
+            <select id="pkgType" class="admin-select">
+              <option value="umrah">Umrah Package</option>
+              <option value="hajj">Hajj Pilgrimage</option>
+              <option value="ramadan">Ramadan Sacred Umrah</option>
+              <option value="ziyarat">Sacred Ziyarat Expedition</option>
+              <option value="custom">Customized Group Tour</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="admin-label">Badge / Highlight Tag</label>
+            <input type="text" id="pkgBadge" class="admin-input" placeholder="e.g. POPULAR, BEST VALUE, SACRED SEASON">
+          </div>
+
+          <div>
+            <label class="admin-label">Duration</label>
+            <input type="text" id="pkgDuration" class="admin-input" placeholder="e.g. 15 Days / 14 Nights">
+          </div>
+
+          <div>
+            <label class="admin-label">Departure Hubs / Cities</label>
+            <input type="text" id="pkgDepartureCity" class="admin-input" placeholder="e.g. Mumbai, Bengaluru, Hyderabad, Delhi">
+          </div>
+
+          <div>
+            <label class="admin-label">Travel Dates / Frequency</label>
+            <input type="text" id="pkgDates" class="admin-input" placeholder="e.g. Twice Monthly Departures (Oct to Mar)">
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px; margin-top: 24px;">
+            <input type="checkbox" id="pkgFeatured" style="width: 18px; height: 18px; cursor: pointer;">
+            <label for="pkgFeatured" style="font-size: 0.9rem; font-weight: 700; color: var(--c-emerald-950); cursor: pointer;">
+              Featured Package (Display prominently on Homepage)
+            </label>
+          </div>
+        </div>
+
+        <!-- Pricing & Hotel Proximity -->
+        <div class="admin-section-divider"></div>
+        <h4 style="margin: 0 0 12px 0; color: var(--c-emerald-900); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em;">2. Pricing & Room Sharing Rates</h4>
+        <div class="admin-form-grid">
+          <div>
+            <label class="admin-label">Starting Display Price *</label>
+            <input type="text" id="pkgPrice" class="admin-input" placeholder="e.g. ₹76,786 or Contact for Rates">
+          </div>
+          <div>
+            <label class="admin-label">Pricing Note / Subtitle</label>
+            <input type="text" id="pkgPriceNote" class="admin-input" placeholder="e.g. Per Pilgrim on Quad / Sharing Basis">
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <label class="admin-label">Room Sharing Breakdown (Optional)</label>
+          <div class="admin-form-grid-4">
+            <div>
+              <span style="font-size: 0.75rem; color: #64748b; font-weight: 700;">Sharing Bed</span>
+              <input type="text" id="pkgPriceSharing" class="admin-input" placeholder="₹76,786">
+            </div>
+            <div>
+              <span style="font-size: 0.75rem; color: #64748b; font-weight: 700;">Quad Room</span>
+              <input type="text" id="pkgPriceQuad" class="admin-input" placeholder="₹78,786">
+            </div>
+            <div>
+              <span style="font-size: 0.75rem; color: #64748b; font-weight: 700;">Triple Room</span>
+              <input type="text" id="pkgPriceTriple" class="admin-input" placeholder="₹81,786">
+            </div>
+            <div>
+              <span style="font-size: 0.75rem; color: #64748b; font-weight: 700;">Double Room</span>
+              <input type="text" id="pkgPriceDouble" class="admin-input" placeholder="₹87,786">
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotels & Logistics -->
+        <div class="admin-section-divider"></div>
+        <h4 style="margin: 0 0 12px 0; color: var(--c-emerald-900); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em;">3. Hotel Accommodations & Services</h4>
+        <div class="admin-form-grid">
+          <div>
+            <label class="admin-label">Makkah Hotel & Proximity</label>
+            <input type="text" id="pkgHotelMakkah" class="admin-input" placeholder="e.g. Dare Hasan / Similar (1800m with 24x7 Shuttle)">
+          </div>
+
+          <div>
+            <label class="admin-label">Madinah Hotel & Proximity</label>
+            <input type="text" id="pkgHotelMadinah" class="admin-input" placeholder="e.g. Fursan Al Ghad / Similar (Shuttle Service)">
+          </div>
+
+          <div>
+            <label class="admin-label">Food & Catering</label>
+            <input type="text" id="pkgFood" class="admin-input" placeholder="e.g. 3 Fresh Indian Buffet Meals Daily (Breakfast, Lunch, Dinner)">
+          </div>
+
+          <div>
+            <label class="admin-label">Transportation & Logistics</label>
+            <input type="text" id="pkgTransportation" class="admin-input" placeholder="e.g. Luxury AC Coach & Intercity Transfers">
+          </div>
+
+          <div class="admin-form-grid-full">
+            <label class="admin-label">Visa & Permit Support</label>
+            <input type="text" id="pkgVisa" class="admin-input" placeholder="e.g. Saudi Umrah e-Visa & Comprehensive Medical Insurance Included">
+          </div>
+        </div>
+
+        <!-- Image Selection -->
+        <div class="admin-section-divider"></div>
+        <h4 style="margin: 0 0 12px 0; color: var(--c-emerald-900); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em;">4. Visual Representation</h4>
+        <div class="admin-form-grid">
+          <div>
+            <label class="admin-label">Select Image Preset</label>
+            <select id="pkgImageSelect" class="admin-select" onchange="applyImagePreset(this.value)">
+              <option value="">-- Choose Preset or enter custom path below --</option>
+              <option value="assets/images/makkah-hero.jpg">Makkah Holy Kaaba Grand View</option>
+              <option value="assets/images/madinah-prophet-mosque.jpg">Prophet's Mosque Green Dome & Courtyard</option>
+              <option value="assets/images/hajj-arafat.jpg">Mount Arafat & Hajj Plains</option>
+              <option value="assets/images/quba-mosque.jpg">Masjid Quba Historical Landmark</option>
+              <option value="assets/images/hotel-luxury.jpg">Luxury Haram View Hotel Suite</option>
+              <option value="assets/images/rawdah-sharif.jpg">Rawdah Sharif Interior</option>
+            </select>
+          </div>
+          <div>
+            <label class="admin-label">Custom Image URL / Path</label>
+            <input type="text" id="pkgImage" class="admin-input" placeholder="assets/images/makkah-hero.jpg">
+          </div>
+        </div>
+
+        <!-- Inclusions & Exclusions -->
+        <div class="admin-section-divider"></div>
+        <h4 style="margin: 0 0 12px 0; color: var(--c-emerald-900); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em;">5. Inclusions & Exclusions (1 item per line)</h4>
+        <div class="admin-form-grid">
+          <div>
+            <label class="admin-label">Package Inclusions (Line by Line)</label>
+            <textarea id="pkgInclusions" class="admin-textarea" rows="5" placeholder="Direct Air Ticket (Roundtrip)&#10;3 Indian Meals Buffet Daily&#10;40 Madina Special Ziyarats&#10;Saudi Umrah Visa & Insurance&#10;5L Zamzam Can Included"></textarea>
+          </div>
+          <div>
+            <label class="admin-label">Package Exclusions (Line by Line)</label>
+            <textarea id="pkgExclusions" class="admin-textarea" rows="5" placeholder="Personal shopping and excess baggage&#10;Room service and specialized laundry"></textarea>
+          </div>
+        </div>
+
+        <!-- Day-by-Day Itinerary Builder -->
+        <div class="admin-section-divider"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h4 style="margin: 0; color: var(--c-emerald-900); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em;">6. Day-by-Day Journey Itinerary</h4>
+          <button type="button" class="btn btn-outline-emerald" style="padding: 4px 12px; font-size: 0.78rem;" onclick="addItineraryDay()">+ Add Itinerary Step</button>
+        </div>
+        <div id="pkgItineraryContainer">
+          <!-- Dynamic itinerary entries -->
+        </div>
+      </div>
+
+      <div class="admin-modal-footer">
+        <button type="button" class="btn btn-outline-emerald" onclick="closePackageModal()">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="savePackageData()">Save Package Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 2: 6 Umrah Categories Tier Editor Modal -->
+  <!-- ======================================================== -->
+  <div class="admin-modal-overlay" id="tierModal" style="display: none;">
+    <div class="admin-modal-container" style="max-width: 680px;">
+      <div class="admin-modal-header">
+        <h3 id="tierModalTitle">Edit Umrah Category Tier</h3>
+        <button onclick="closeTierModal()" style="background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; line-height: 1;">&times;</button>
+      </div>
+
+      <div class="admin-modal-body">
+        <input type="hidden" id="tierEditIndex" value="-1">
+
+        <div class="admin-form-grid">
+          <div>
+            <label class="admin-label">Tier Name *</label>
+            <input type="text" id="tierName" class="admin-input" required>
+          </div>
+          <div>
+            <label class="admin-label">Badge Text</label>
+            <input type="text" id="tierBadge" class="admin-input">
+          </div>
+
+          <div>
+            <label class="admin-label">Makkah Hotel & Proximity</label>
+            <input type="text" id="tierMakkahHotel" class="admin-input">
+          </div>
+          <div>
+            <label class="admin-label">Makkah Distance Tag</label>
+            <input type="text" id="tierDistanceMakkah" class="admin-input" placeholder="e.g. 700m Walk or 1800m Shuttle">
+          </div>
+
+          <div>
+            <label class="admin-label">Madinah Hotel & Proximity</label>
+            <input type="text" id="tierMadinaHotel" class="admin-input">
+          </div>
+          <div>
+            <label class="admin-label">Madinah Distance Tag</label>
+            <input type="text" id="tierDistanceMadina" class="admin-input" placeholder="e.g. 0m Courtyard or 700m Walk">
+          </div>
+        </div>
+
+        <div class="admin-section-divider"></div>
+        <label class="admin-label">Room Sharing Price Matrix</label>
+        <div class="admin-form-grid-4">
+          <div>
+            <span style="font-size: 0.75rem; color: #64748b; font-weight: 700;">Sharing</span>
+            <input type="text" id="tierPriceSharing" class="admin-input">
+          </div>
+          <div>
+            <span style="font-size: 0.75rem; color: #64748b; font-weight: 700;">Quad</span>
+            <input type="text" id="tierPriceQuad" class="admin-input">
+          </div>
+          <div>
+            <span style="font-size: 0.75rem; color: #64748b; font-weight: 700;">Triple</span>
+            <input type="text" id="tierPriceTriple" class="admin-input">
+          </div>
+          <div>
+            <span style="font-size: 0.75rem; color: #64748b; font-weight: 700;">Double</span>
+            <input type="text" id="tierPriceDouble" class="admin-input">
+          </div>
+        </div>
+
+        <div class="admin-section-divider"></div>
+        <div>
+          <label class="admin-label">Key Features / Inclusions (1 per line)</label>
+          <textarea id="tierFeatures" class="admin-textarea" rows="4"></textarea>
+        </div>
+      </div>
+
+      <div class="admin-modal-footer">
+        <button type="button" class="btn btn-outline-emerald" onclick="closeTierModal()">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="saveTierData()">Save Tier Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL 3: Upcoming Departure Batch Modal -->
+  <!-- ======================================================== -->
+  <div class="admin-modal-overlay" id="departureModal" style="display: none;">
+    <div class="admin-modal-container" style="max-width: 580px;">
+      <div class="admin-modal-header">
+        <h3 id="departureModalTitle">Edit Departure Batch</h3>
+        <button onclick="closeDepartureModal()" style="background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; line-height: 1;">&times;</button>
+      </div>
+
+      <div class="admin-modal-body">
+        <input type="hidden" id="departureEditIndex" value="-1">
+
+        <div class="admin-form-grid">
+          <div class="admin-form-grid-full">
+            <label class="admin-label">Departure Date / Batch Title *</label>
+            <input type="text" id="depDate" class="admin-input" placeholder="e.g. DEC 21 EX MUMBAI or 28 OCT 2026" required>
+          </div>
+
+          <div>
+            <label class="admin-label">Starting Price *</label>
+            <input type="text" id="depPrice" class="admin-input" placeholder="e.g. ₹79,786" required>
+          </div>
+
+          <div>
+            <label class="admin-label">Duration</label>
+            <input type="text" id="depDuration" class="admin-input" placeholder="e.g. 15D or 23D">
+          </div>
+
+          <div>
+            <label class="admin-label">Transit / Hotel Proximity</label>
+            <input type="text" id="depTransit" class="admin-input" placeholder="e.g. Shuttle + Walking or 0m Markazia">
+          </div>
+
+          <div>
+            <label class="admin-label">Seat Status</label>
+            <select id="depStatus" class="admin-select">
+              <option value="Available">Available</option>
+              <option value="Filling Fast">Filling Fast</option>
+              <option value="Limited Seats">Limited Seats</option>
+              <option value="Special Package">Special Package</option>
+              <option value="Ramadan Special">Ramadan Special</option>
+              <option value="Sold Out">Sold Out</option>
+            </select>
+          </div>
+
+          <div class="admin-form-grid-full">
+            <label class="admin-label">Special Feature / Seasonal Tag</label>
+            <input type="text" id="depSpecial" class="admin-input" placeholder="e.g. Winter Vacation, Shab-e-Meraj, Direct Flights">
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-modal-footer">
+        <button type="button" class="btn btn-outline-emerald" onclick="closeDepartureModal()">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="saveDepartureData()">Save Batch Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
