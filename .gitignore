@@ -10,3 +10,14 @@ expen.html
 .DS_Store
 Thumbs.db
 *.log
+
+al-taiba-hostinger.zip
+al-taiba-assets-and-data.zip
+
+Desktop/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.zip
