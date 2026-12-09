@@ -183,11 +183,11 @@
     /* Dynamic Island / Speaker Notch */
     .phone-speaker-island {
       position: absolute;
-      top: 18px;
+      top: 15px;
       left: 50%;
       transform: translateX(-50%);
-      width: 110px;
-      height: 26px;
+      width: 106px;
+      height: 22px;
       background: #000;
       border-radius: 16px;
       z-index: 100;
@@ -208,17 +208,17 @@
 
     /* Status Bar */
     .phone-status-bar {
-      height: 36px;
+      height: 30px;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 24px;
+      padding: 0 28px;
       font-size: 0.72rem;
       font-weight: 700;
       color: #fff;
       position: absolute;
-      top: 14px;
+      top: 12px;
       left: 0;
       z-index: 90;
       pointer-events: none;
@@ -228,17 +228,22 @@
     .phone-screen {
       width: 100%;
       height: 100%;
-      background: #ffffff;
+      background: #021a13;
       border-radius: 42px;
       overflow: hidden;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-top: 34px;
     }
 
     .phone-iframe {
       width: 100%;
-      height: 100%;
+      flex: 1;
+      height: auto;
       border: none;
       display: block;
+      background: #ffffff;
     }
 
     /* Home Indicator bar at bottom */
@@ -350,7 +355,7 @@
     <!-- Instructions to test on real smartphone -->
     <div class="wifi-info-card">
       <p>💡 <strong>Open on your physical phone:</strong> Ensure your phone is connected to the same Wi-Fi, then visit:</p>
-      <span class="code-badge">http://192.168.20.3:3000</span>
+      <span class="code-badge" id="phoneLiveUrl">http://localhost:3001</span>
       <p style="margin-top: 6px; font-size: 0.78rem; color: #cbd5e1;">You can also press <kbd style="background:#111; padding:2px 6px; border-radius:4px; border:1px solid #555;">Ctrl + Shift + M</kbd> in your browser to toggle Firefox's built-in responsive device mode.</p>
     </div>
   </main>
@@ -367,6 +372,10 @@
     }
     updateClock();
     setInterval(updateClock, 10000);
+    const liveUrlEl = document.getElementById('phoneLiveUrl');
+    if (liveUrlEl && window.location.origin && window.location.origin !== 'null') {
+      liveUrlEl.textContent = window.location.origin;
+    }
 
     // Page switcher
     function changePage(page) {

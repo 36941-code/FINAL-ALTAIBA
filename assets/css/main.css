@@ -405,32 +405,53 @@ h1, h2, h3, h4, .font-serif {
 @media (max-width: 768px) {
   .top-info-bar {
     padding: 6px 0;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
+  }
+  .top-info-bar .container {
+    padding: 0 10px !important;
   }
   .top-info-inner {
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px 8px;
   }
   .top-info-left {
-    gap: 10px;
+    gap: 8px;
+    min-width: 0;
+  }
+  .top-info-right {
+    gap: 6px;
+    margin-left: auto;
+    flex-shrink: 0;
   }
   .top-info-item.hide-on-mobile,
   .top-info-divider.hide-on-mobile {
     display: none !important;
   }
   .top-info-item {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
+    gap: 5px;
   }
   .top-info-item strong {
-    font-size: 0.8rem;
+    font-size: 0.76rem;
   }
   .top-callback-btn {
-    padding: 4px 10px;
-    font-size: 0.74rem;
+    padding: 4px 9px;
+    font-size: 0.7rem;
   }
   .top-info-admin-link {
-    padding: 4px 8px;
-    font-size: 0.72rem;
+    padding: 4px 9px;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (max-width: 520px) {
+  .top-info-left .dynamic-whatsapp-link span {
+    display: none;
+  }
+  .top-info-right .top-info-divider {
+    display: none;
   }
 }
 
@@ -701,31 +722,49 @@ h1, h2, h3, h4, .font-serif {
     height: 68px;
   }
 
+  .site-header .container {
+    padding: 0 14px !important;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .brand-wrapper {
+    gap: 8px;
+    min-width: 0;
+  }
+
   .brand-logo-img {
-    height: 46px;
-    max-width: 46px;
+    height: 44px;
+    max-width: 44px;
   }
 
   .brand-name {
-    font-size: 1.18rem;
+    font-size: 1.12rem;
   }
 
   .brand-tagline {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
   }
 
   .btn-header-track {
-    display: none;
+    display: none !important;
   }
 
   .btn-header-agent {
-    padding: 8px 14px;
-    font-size: 0.8rem;
+    padding: 7px 12px;
+    font-size: 0.76rem;
     letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .mobile-toggle {
-    display: flex;
+    display: flex !important;
+    position: relative;
+    z-index: 1002;
+    flex-shrink: 0;
   }
 
   /* Full Luxury Slide-Down Mobile Drawer */
@@ -733,8 +772,9 @@ h1, h2, h3, h4, .font-serif {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
     background: linear-gradient(180deg, rgba(2, 26, 19, 0.98) 0%, rgba(4, 46, 35, 0.99) 100%);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -1438,8 +1478,9 @@ h1, h2, h3, h4, .font-serif {
     flex: 1;
     height: 46px;
     padding: 0 10px;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     gap: 6px;
+    white-space: nowrap;
   }
 
   .hero-3d-section .hero-trust-row {

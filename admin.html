@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Admin Management Portal | Al-Taiba International Tours & Travels</title>
   
   <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
@@ -43,7 +43,7 @@
       </div>
     </div>
 
-    <div style="display: flex; gap: 14px; align-items: center;">
+    <div class="admin-header-actions">
       <button class="btn btn-outline-emerald" style="color: #fff; border-color: var(--c-gold-500); padding: 8px 16px; font-size: 0.78rem;" onclick="downloadBackupJSON()">
         Export JSON Backup
       </button>
@@ -231,7 +231,7 @@
           <button class="btn btn-primary" onclick="addGalleryImage()">+ Add Image</button>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;" id="adminGalleryGrid">
+        <div class="admin-gallery-grid" id="adminGalleryGrid">
           <!-- Dynamically populated -->
         </div>
       </div>
@@ -276,7 +276,7 @@
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px;">
+        <div class="admin-contacts-grid">
           <div class="form-group">
             <label class="form-label">Brand Name</label>
             <input type="text" id="confBrandName" class="form-control">
@@ -307,7 +307,7 @@
             <textarea id="confDefaultMsg" class="form-control" rows="3"></textarea>
           </div>
 
-          <div style="grid-column: 1 / -1; margin-top: 10px;">
+          <div class="admin-contacts-submit" style="grid-column: 1 / -1; margin-top: 10px;">
             <button class="btn btn-primary" id="saveContactSettingsBtn">
               Save Contact Settings
             </button>
@@ -324,7 +324,7 @@
           </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
+        <div class="admin-branches-grid">
           <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 14px;">
             <span style="font-size: 0.72rem; font-weight: 800; color: #065f46; text-transform: uppercase;">Head Office</span>
             <h4 style="margin: 2px 0 4px; color: #042e23;">Haveri, Karnataka</h4>

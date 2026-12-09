@@ -116,30 +116,30 @@ function renderPackagesTable() {
 
   tbody.innerHTML = pkgs.map((pkg, idx) => `
     <tr>
-      <td>
+      <td data-label="Package Title & Category">
         <strong style="color: var(--c-emerald-950); font-size: 0.95rem;">${pkg.title}</strong>
         <div style="font-size: 0.75rem; color:#64748b; margin-top: 3px;">
           Type: <span style="text-transform: uppercase; font-weight:700; color:var(--c-emerald-800);">${pkg.type || 'Umrah'}</span>
           ${pkg.featured ? ' • <span class="admin-badge admin-badge-emerald">FEATURED</span>' : ''}
         </div>
       </td>
-      <td>
+      <td data-label="Duration & Dates">
         <strong>${pkg.duration || '15 Days'}</strong>
         <div style="font-size: 0.75rem; color:#64748b;">${pkg.dates || 'Monthly'}</div>
       </td>
-      <td>
+      <td data-label="Starting Price">
         <strong style="color: var(--c-emerald-900); font-size: 1rem;">${pkg.price || 'Contact for rates'}</strong>
         <div style="font-size: 0.72rem; color:#64748b;">${pkg.priceNote || ''}</div>
       </td>
-      <td style="font-size: 0.8rem; max-width: 240px;">
+      <td data-label="Hotels (Makkah / Madinah)" class="admin-table-hotels">
         <div><strong>Makkah:</strong> ${pkg.hotelMakkah || 'Available'}</div>
         <div><strong>Madinah:</strong> ${pkg.hotelMadinah || 'Available'}</div>
       </td>
-      <td>
+      <td data-label="Badge / Status">
         <span class="admin-badge admin-badge-gold">${pkg.badge || 'SPECIAL'}</span>
       </td>
-      <td>
-        <div style="display: flex; gap: 6px;">
+      <td data-label="Actions" class="admin-table-actions">
+        <div class="admin-action-btns">
           <button class="btn btn-outline-emerald" style="padding: 6px 12px; font-size: 0.75rem;" onclick="openPackageModal(${idx})">Edit</button>
           <button class="btn" style="padding: 6px 12px; font-size: 0.75rem; color: #dc2626; border: 1px solid #dc2626;" onclick="deletePackage(${idx})">Delete</button>
         </div>
@@ -265,7 +265,7 @@ window.addItineraryDay = function(day = '', title = '', desc = '') {
   box.className = 'itinerary-item-box';
   box.innerHTML = `
     <button type="button" class="itinerary-remove-btn" onclick="this.parentElement.remove()">Remove</button>
-    <div class="admin-form-grid" style="grid-template-columns: 140px 1fr; margin-bottom: 8px;">
+    <div class="admin-form-grid admin-itinerary-row-grid" style="margin-bottom: 8px;">
       <div>
         <label class="admin-label">Day Range</label>
         <input type="text" class="admin-input itin-day" placeholder="e.g. Day 01" value="${day}">
@@ -396,30 +396,32 @@ function renderTiersTable() {
 
   tbody.innerHTML = tiers.map((tier, idx) => `
     <tr>
-      <td>
+      <td data-label="Tier Name & Badge">
         <strong style="color: var(--c-emerald-950); font-size: 1rem;">${tier.tier}</strong>
         <div style="margin-top: 4px;">
           <span class="admin-badge admin-badge-gold" style="background:${tier.color ? tier.color + '22' : '#fef3c7'}; color:${tier.color || '#92400e'};">${tier.badge || 'STANDARD'}</span>
         </div>
       </td>
-      <td style="font-size: 0.85rem;">
+      <td data-label="Makkah Hotel & Dist" style="font-size: 0.85rem;">
         <div>${tier.makkahHotel || '-'}</div>
         <small style="color: #64748b;">${tier.distanceMakkah || ''}</small>
       </td>
-      <td style="font-size: 0.85rem;">
+      <td data-label="Madinah Hotel & Dist" style="font-size: 0.85rem;">
         <div>${tier.madinaHotel || '-'}</div>
         <small style="color: #64748b;">${tier.distanceMadina || ''}</small>
       </td>
-      <td>
+      <td data-label="Sharing / Quad Rates">
         <div><strong>Sharing:</strong> ${tier.prices?.sharing || '-'}</div>
         <div><strong>Quad:</strong> ${tier.prices?.quad || '-'}</div>
       </td>
-      <td>
+      <td data-label="Triple / Double Rates">
         <div><strong>Triple:</strong> ${tier.prices?.triple || '-'}</div>
         <div><strong>Double:</strong> ${tier.prices?.double || '-'}</div>
       </td>
-      <td>
-        <button class="btn btn-outline-emerald" style="padding: 6px 14px; font-size: 0.78rem;" onclick="openTierModal(${idx})">Edit Tier</button>
+      <td data-label="Actions" class="admin-table-actions">
+        <div class="admin-action-btns">
+          <button class="btn btn-outline-emerald" style="padding: 6px 14px; font-size: 0.78rem;" onclick="openTierModal(${idx})">Edit Tier</button>
+        </div>
       </td>
     </tr>
   `).join('');
@@ -502,18 +504,18 @@ function renderDeparturesTable() {
 
   tbody.innerHTML = deps.map((dep, idx) => `
     <tr>
-      <td><strong style="color: var(--c-emerald-950); font-size: 0.95rem;">${dep.date}</strong></td>
-      <td><strong>${dep.duration || '15D'}</strong></td>
-      <td><strong style="color: var(--c-emerald-900); font-size: 1rem;">${dep.price}</strong></td>
-      <td style="font-size: 0.85rem;">${dep.transit || 'Shuttle + Walking'}</td>
-      <td style="font-size: 0.82rem; color: #b45309;">${dep.special || '-'}</td>
-      <td>
+      <td data-label="Departure Date & Batch"><strong style="color: var(--c-emerald-950); font-size: 0.95rem;">${dep.date}</strong></td>
+      <td data-label="Duration"><strong>${dep.duration || '15D'}</strong></td>
+      <td data-label="Starting Price"><strong style="color: var(--c-emerald-900); font-size: 1rem;">${dep.price}</strong></td>
+      <td data-label="Transit / Hotel" style="font-size: 0.85rem;">${dep.transit || 'Shuttle + Walking'}</td>
+      <td data-label="Special Feature" style="font-size: 0.82rem; color: #b45309;">${dep.special || '-'}</td>
+      <td data-label="Status">
         <span class="admin-badge ${dep.status === 'Available' ? 'admin-badge-emerald' : dep.status === 'Filling Fast' ? 'admin-badge-gold' : 'admin-badge-blue'}">
           ${dep.status || 'Available'}
         </span>
       </td>
-      <td>
-        <div style="display: flex; gap: 6px;">
+      <td data-label="Actions" class="admin-table-actions">
+        <div class="admin-action-btns">
           <button class="btn btn-outline-emerald" style="padding: 4px 10px; font-size: 0.75rem;" onclick="openDepartureModal(${idx})">Edit</button>
           <button class="btn" style="padding: 4px 10px; font-size: 0.75rem; color: #dc2626; border: 1px solid #dc2626;" onclick="deleteDeparture(${idx})">Delete</button>
         </div>
@@ -604,12 +606,14 @@ function renderZiyaratTable() {
 
   tbody.innerHTML = (currentData.madina40Ziyarats || []).map((z, idx) => `
     <tr>
-      <td><strong>#${z.num}</strong></td>
-      <td>Place ${z.placeNum}</td>
-      <td><strong>${z.name}</strong><br><small class="arabic-script" style="color: var(--c-gold-600);">${z.arabic || ''}</small></td>
-      <td><span style="font-size: 0.75rem; background:#f0fdf7; padding:3px 8px; border-radius:4px;">${z.category}</span></td>
-      <td>
-        <button class="btn btn-outline-emerald" style="padding: 4px 10px; font-size: 0.72rem;" onclick="editZiyarat(${idx})">Edit</button>
+      <td data-label="Item #"><strong>#${z.num}</strong></td>
+      <td data-label="Place Group">Place ${z.placeNum}</td>
+      <td data-label="Landmark Name & Arabic"><strong>${z.name}</strong><br><small class="arabic-script" style="color: var(--c-gold-600);">${z.arabic || ''}</small></td>
+      <td data-label="Category"><span style="font-size: 0.75rem; background:#f0fdf7; padding:3px 8px; border-radius:4px;">${z.category}</span></td>
+      <td data-label="Action" class="admin-table-actions">
+        <div class="admin-action-btns">
+          <button class="btn btn-outline-emerald" style="padding: 4px 10px; font-size: 0.72rem;" onclick="editZiyarat(${idx})">Edit</button>
+        </div>
       </td>
     </tr>
   `).join('');
@@ -680,12 +684,14 @@ function renderTestimonialsTable() {
 
   tbody.innerHTML = (currentData.testimonials || []).map((t, idx) => `
     <tr>
-      <td><strong>${t.name}</strong></td>
-      <td>${t.city}</td>
-      <td style="font-size: 0.82rem; color: #555;">${t.comment}</td>
-      <td>
-        <button class="btn btn-outline-emerald" style="padding: 4px 10px; font-size: 0.72rem;" onclick="editTestimonial(${idx})">Edit</button>
-        <button class="btn" style="padding: 4px 10px; font-size: 0.72rem; color: #dc2626; border: 1px solid #dc2626;" onclick="deleteTestimonial(${idx})">Delete</button>
+      <td data-label="Pilgrim / Family"><strong>${t.name}</strong></td>
+      <td data-label="Group / City">${t.city}</td>
+      <td data-label="Review Comment" style="font-size: 0.82rem; color: #555;">${t.comment}</td>
+      <td data-label="Actions" class="admin-table-actions">
+        <div class="admin-action-btns">
+          <button class="btn btn-outline-emerald" style="padding: 4px 10px; font-size: 0.72rem;" onclick="editTestimonial(${idx})">Edit</button>
+          <button class="btn" style="padding: 4px 10px; font-size: 0.72rem; color: #dc2626; border: 1px solid #dc2626;" onclick="deleteTestimonial(${idx})">Delete</button>
+        </div>
       </td>
     </tr>
   `).join('');
@@ -783,16 +789,18 @@ function renderInquiriesTable() {
 
   tbody.innerHTML = inqs.map(inq => `
     <tr>
-      <td>${new Date(inq.dateSubmitted || Date.now()).toLocaleDateString()}</td>
-      <td><strong>${inq.name}</strong></td>
-      <td><a href="tel:${inq.phone}" style="color:var(--c-emerald-800); font-weight:700;">${inq.phone}</a></td>
-      <td>${inq.journeyType} (${inq.pilgrims || 1} pilgrims)</td>
-      <td>${inq.travelMonth || '-'}</td>
-      <td>
-        <a href="https://wa.me/${inq.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Assalamu Alaikum ' + inq.name + ', this is Al-Taiba International regarding your pilgrimage inquiry.')}" 
-           target="_blank" class="btn btn-whatsapp" style="padding: 4px 10px; font-size: 0.72rem;">
-          Reply on WhatsApp
-        </a>
+      <td data-label="Date">${new Date(inq.dateSubmitted || Date.now()).toLocaleDateString()}</td>
+      <td data-label="Pilgrim Name"><strong>${inq.name}</strong></td>
+      <td data-label="Phone / WhatsApp"><a href="tel:${inq.phone}" style="color:var(--c-emerald-800); font-weight:700;">${inq.phone}</a></td>
+      <td data-label="Journey Type">${inq.journeyType} (${inq.pilgrims || 1} pilgrims)</td>
+      <td data-label="Month">${inq.travelMonth || '-'}</td>
+      <td data-label="Actions" class="admin-table-actions">
+        <div class="admin-action-btns">
+          <a href="https://wa.me/${inq.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Assalamu Alaikum ' + inq.name + ', this is Al-Taiba International regarding your pilgrimage inquiry.')}" 
+             target="_blank" class="btn btn-whatsapp" style="padding: 4px 10px; font-size: 0.72rem;">
+            Reply on WhatsApp
+          </a>
+        </div>
       </td>
     </tr>
   `).join('');
